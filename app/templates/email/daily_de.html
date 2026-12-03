@@ -4,154 +4,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lootdrop – Neue kostenlose Spiele</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      background-color: #0f172a;
-      color: #f1f5f9;
-      margin: 0;
-      padding: 0;
-    }
-    .wrapper { max-width: 600px; margin: 0 auto; padding: 32px 16px; }
-
-    /* Header */
-    .header { text-align: center; margin-bottom: 32px; }
-    .logo { font-size: 24px; font-weight: 800; color: #10b981; letter-spacing: -0.5px; margin: 0 0 6px; }
-    .header-sub { color: #94a3b8; font-size: 14px; margin: 0; }
-
-    /* Card */
-    .card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-    .card-img-wrap { position: relative; }
-    .card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: #10b981;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-    .worth-pill {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(15,23,42,0.8);
-      color: #94a3b8;
-      font-size: 11px;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-    .card-body { padding: 16px 18px 18px; }
-    .card-title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin: 0 0 8px; }
-
-    /* Platform badges */
-    .platforms { margin: 0 0 10px; }
-    .platform-tag {
-      display: inline-block;
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 4px;
-      padding: 2px 8px;
-      font-size: 11px;
-      color: #94a3b8;
-      margin: 0 4px 4px 0;
-    }
-    .card-meta { font-size: 12px; color: #64748b; margin: 0 0 14px; }
-
-    /* Button */
-    .btn {
-      display: inline-block;
-      background: #059669;
-      color: #ffffff !important;
-      text-decoration: none !important;
-      padding: 11px 24px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-    }
-    .btn:hover { background: #10b981; }
-
-    /* Divider */
-    .divider { border: none; border-top: 1px solid #1e293b; margin: 8px 0 24px; }
-
-    /* Footer */
-    .footer {
-      text-align: center;
-      margin-top: 32px;
-      font-size: 12px;
-      color: #475569;
-      line-height: 1.7;
-    }
-    .footer a { color: #10b981 !important; text-decoration: none !important; }
-  </style>
 </head>
-<body>
-  <div class="wrapper">
+<body style="margin:0;padding:0;background-color:#0f1220;color:#eef1ff;font-family:'Courier New',Courier,monospace;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0f1220;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;">
 
-    <div class="header">
-      <p class="logo">Lootdrop</p>
-      <p class="header-sub">
-        {% if giveaways|length == 1 %}
-          1 neues kostenloses Spiel heute!
-        {% else %}
-          {{ giveaways|length }} neue kostenlose Spiele heute!
-        {% endif %}
-      </p>
-    </div>
-
-    {% for game in giveaways %}
-    <div class="card">
-      {% if game.thumbnail %}
-      <div class="card-img-wrap">
-        <img src="{{ game.thumbnail }}" alt="{{ game.title }}">
-        <span class="badge">KOSTENLOS</span>
-        {% if game.worth and game.worth not in ('N/A', '$0.00', '') %}
-        <span class="worth-pill">{{ game.worth }}</span>
-        {% endif %}
-      </div>
+  <tr><td align="center" style="padding:0 0 28px;">
+    <img src="{{ base_url }}/static/email-gem.png" width="72" height="54" alt="Lootdrop" style="display:block;border:0;margin:0 auto 12px;image-rendering:pixelated;">
+    <div style="font-family:'Courier New',Courier,monospace;font-size:26px;font-weight:bold;color:#2fe39a;letter-spacing:4px;text-transform:uppercase;margin:0 0 8px;">Lootdrop</div>
+    <div style="font-family:'Courier New',Courier,monospace;font-size:14px;color:#8d96bd;margin:0;">
+      {% if giveaways|length == 1 %}
+        1 neues kostenloses Spiel heute!
+      {% else %}
+        {{ giveaways|length }} neue kostenlose Spiele heute!
       {% endif %}
-      <div class="card-body">
-        <p class="card-title">{{ game.title }}</p>
+    </div>
+  </td></tr>
+
+  {% for game in giveaways %}
+  {% set r = rarity_tag(game, 'de') %}
+  <tr><td style="padding:0 0 20px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#181d33;border:2px solid #262d4d;border-bottom:4px solid #070914;">
+      {% if game.thumbnail %}
+      <tr><td style="padding:0;font-size:0;line-height:0;border-bottom:2px solid #262d4d;">
+        <img src="{{ game.thumbnail }}" alt="{{ game.title }}" width="596" style="display:block;width:100%;height:auto;border:0;">
+      </td></tr>
+      {% endif %}
+      <tr><td style="padding:16px 18px 18px;">
+        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px;"><tr>
+          <td style="background-color:#2fe39a;color:#0f1220;font-family:'Courier New',Courier,monospace;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;">Kostenlos</td>
+          <td style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+          <td style="border:2px solid {{ r.color }};color:{{ r.color }};font-family:'Courier New',Courier,monospace;font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:1px 8px;">{{ r.label }}</td>
+          {% if game.worth and game.worth not in ('N/A', '$0.00', '') %}
+          <td style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
+          <td style="border:2px solid #262d4d;color:#8d96bd;font-family:'Courier New',Courier,monospace;font-size:11px;font-weight:bold;padding:1px 8px;">{{ game.worth }}</td>
+          {% endif %}
+        </tr></table>
+        <div style="font-family:'Courier New',Courier,monospace;font-size:17px;font-weight:bold;color:#eef1ff;text-transform:uppercase;margin:0 0 10px;line-height:1.3;">{{ game.title }}</div>
         {% if game.platforms %}
-        <div class="platforms">
+        <div style="margin:0 0 10px;">
           {% for p in game.platforms.split(', ') %}
-          <span class="platform-tag">{{ p }}</span>
+          <span style="display:inline-block;background-color:#0f1220;border:1px solid #262d4d;padding:2px 8px;font-family:'Courier New',Courier,monospace;font-size:11px;color:#8d96bd;margin:0 4px 4px 0;">{{ p }}</span>
           {% endfor %}
         </div>
         {% endif %}
         {% if game.end_date and game.end_date != 'N/A' %}
-        <p class="card-meta">Verfügbar bis: {{ game.end_date }}</p>
+        <div style="font-family:'Courier New',Courier,monospace;font-size:12px;color:#8d96bd;margin:0 0 14px;">Verfügbar bis: {{ game.end_date }}</div>
         {% endif %}
         {% if game.open_giveaway_url %}
-        <a href="{{ game.open_giveaway_url }}" class="btn">Jetzt kostenlos holen →</a>
+        <a href="{{ game.open_giveaway_url }}" style="display:inline-block;background-color:#2fe39a;color:#0f1220;text-decoration:none;padding:11px 22px;border-bottom:4px solid #12875c;font-family:'Courier New',Courier,monospace;font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">Jetzt kostenlos holen →</a>
         {% endif %}
-      </div>
-    </div>
-    {% endfor %}
+      </td></tr>
+    </table>
+  </td></tr>
+  {% endfor %}
 
-    <div class="footer">
-      <p>
-        Du erhältst diese E-Mail, weil du dich bei
-        <a href="{{ base_url }}">Lootdrop</a> für Benachrichtigungen angemeldet hast.
-      </p>
-      <p>
-        <a href="{{ unsubscribe_url }}">E-Mail verwalten</a>
-        &nbsp;&middot;&nbsp;
-        Daten von <a href="https://www.gamerpower.com">GamerPower</a>
-      </p>
-    </div>
+  <tr><td align="center" style="padding:12px 0 0;font-family:'Courier New',Courier,monospace;font-size:12px;color:#8d96bd;line-height:1.7;">
+    <p style="margin:0 0 10px;">
+      Du erhältst diese E-Mail, weil du dich bei
+      <a href="{{ base_url }}" style="color:#2fe39a;text-decoration:none;">Lootdrop</a> für Benachrichtigungen angemeldet hast.
+    </p>
+    <p style="margin:0;">
+      <a href="{{ unsubscribe_url }}" style="color:#2fe39a;text-decoration:none;">E-Mail verwalten</a>
+      &nbsp;&middot;&nbsp;
+      Daten von <a href="https://www.gamerpower.com" style="color:#2fe39a;text-decoration:none;">GamerPower</a>
+    </p>
+  </td></tr>
 
-  </div>
+</table>
+</td></tr>
+</table>
 </body>
 </html>

@@ -1,0 +1,8 @@
+<div class="theme-switch" role="group" aria-label="{{ t('theme_label') }}">
+  {% for key in ['dark', 'gameboy', 'paper'] %}
+  <button type="button" data-theme-set="{{ key }}" aria-pressed="false"
+          aria-label="{{ t('theme_' ~ key) }}" title="{{ t('theme_' ~ key) }}">
+    <span class="sw sw-{{ key }}"></span>
+  </button>
+  {% endfor %}
+</div>

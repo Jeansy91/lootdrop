@@ -6,14 +6,14 @@
   {% if invalid %}
   <!-- Invalid token -->
   <div class="text-center py-16">
-    <div class="w-14 h-14 rounded-2xl bg-red-500/10 border border-red-500/20 flex items-center justify-center mx-auto mb-6">
-      <svg class="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <div class="w-14 h-14 bg-danger/10 border border-danger flex items-center justify-center mx-auto mb-6">
+      <svg class="w-6 h-6 text-danger" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
       </svg>
     </div>
-    <h1 class="text-xl font-bold text-white mb-2">{{ t('prefs_invalid_title') }}</h1>
-    <p class="text-gray-500 text-sm mb-8">{{ t('prefs_invalid_text') }}</p>
-    <a href="/" class="inline-block text-sm text-gray-400 hover:text-white border border-white/10 hover:border-white/20 rounded-lg px-4 py-2 transition-colors">
+    <h1 class="text-xl font-bold text-ink mb-2">{{ t('prefs_invalid_title') }}</h1>
+    <p class="text-mute text-sm mb-8">{{ t('prefs_invalid_text') }}</p>
+    <a href="/" class="inline-block text-sm text-mute hover:text-ink border border-line hover:border-mute px-4 py-2 transition-colors">
       {{ t('nav_home') }}
     </a>
   </div>
@@ -21,14 +21,14 @@
   {% elif unsubscribed %}
   <!-- Successfully unsubscribed -->
   <div class="text-center py-16">
-    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto mb-6">
-      <svg class="w-6 h-6 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <div class="w-14 h-14 bg-accent/10 border border-accent flex items-center justify-center mx-auto mb-6">
+      <svg class="w-6 h-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
         <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
       </svg>
     </div>
-    <h1 class="text-xl font-bold text-white mb-2">{{ t('prefs_unsubscribed_title') }}</h1>
-    <p class="text-gray-500 text-sm mb-8">{{ t('prefs_unsubscribed_text') }}</p>
-    <a href="/" class="inline-block text-sm text-gray-400 hover:text-white border border-white/10 hover:border-white/20 rounded-lg px-4 py-2 transition-colors">
+    <h1 class="text-xl font-bold text-ink mb-2">{{ t('prefs_unsubscribed_title') }}</h1>
+    <p class="text-mute text-sm mb-8">{{ t('prefs_unsubscribed_text') }}</p>
+    <a href="/" class="inline-block text-sm text-mute hover:text-ink border border-line hover:border-mute px-4 py-2 transition-colors">
       {{ t('nav_home') }}
     </a>
   </div>
@@ -36,12 +36,12 @@
   {% else %}
   <!-- Preferences -->
   <div class="mb-8">
-    <h1 class="text-2xl font-bold text-white">{{ t('prefs_title') }}</h1>
-    <p class="text-gray-500 text-sm mt-1">{{ subscriber.email }}</p>
+    <h1 class="text-2xl font-bold text-ink">{{ t('prefs_title') }}</h1>
+    <p class="text-mute text-sm mt-1">{{ subscriber.email }}</p>
   </div>
 
   {% if saved %}
-  <div class="mb-6 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
+  <div class="mb-6 px-4 py-3 bg-accent/10 border border-accent text-accent text-sm">
     {{ t('prefs_saved') }}
   </div>
   {% endif %}
@@ -49,40 +49,36 @@
   <form method="post" action="/unsubscribe/save">
     <input type="hidden" name="token" value="{{ subscriber.token }}">
 
-    <div class="bg-gray-900 rounded-2xl border border-white/5 p-6 mb-4 space-y-6">
+    <div class="bg-panel border border-line p-6 mb-4 space-y-6">
 
       <!-- Sprache -->
       <div>
-        <label class="block text-sm font-medium text-white mb-2">{{ t('prefs_language_label') }}</label>
+        <label class="block text-sm font-medium text-ink mb-2">{{ t('prefs_language_label') }}</label>
         <div class="relative" id="dd-lang">
           <input type="hidden" name="language" id="lang-value" value="{{ subscriber.language }}">
           <button type="button" onclick="toggleLangDd()"
-                  class="w-full flex items-center justify-between gap-4 bg-gray-800 border border-white/10
-                         rounded-lg px-3 py-2 text-sm text-white hover:border-emerald-500/50 transition-colors">
+                  class="w-full flex items-center justify-between gap-4 bg-inset border border-line px-3 py-2 text-sm text-ink hover:border-accent transition-colors">
             <span id="lang-label">{% if subscriber.language == 'en' %}English{% else %}Deutsch{% endif %}</span>
-            <svg id="lang-chevron" class="w-3.5 h-3.5 text-gray-500 transition-transform duration-150 shrink-0"
+            <svg id="lang-chevron" class="w-3.5 h-3.5 text-mute transition-transform duration-150 shrink-0"
                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
           <div id="dd-lang-panel"
-               class="hidden absolute left-0 top-full mt-1.5 z-50 w-full bg-gray-900 border border-white/10
-                      rounded-xl shadow-2xl overflow-hidden">
+               class="hidden absolute left-0 top-full mt-1.5 z-50 w-full bg-panel border border-line shadow-2xl overflow-hidden">
             <div class="p-1.5">
               <button type="button" onclick="selectLang('de', 'Deutsch')"
-                      class="lang-item w-full flex items-center justify-between px-3 py-2 rounded-lg
-                             hover:bg-white/5 transition-colors text-sm" data-value="de">
-                <span class="{% if subscriber.language == 'de' %}text-white{% else %}text-gray-400{% endif %}">Deutsch</span>
-                <svg class="lang-check w-3.5 h-3.5 text-emerald-400 shrink-0 {% if subscriber.language != 'de' %}hidden{% endif %}"
+                      class="lang-item w-full flex items-center justify-between px-3 py-2 hover:bg-hover transition-colors text-sm" data-value="de">
+                <span class="{% if subscriber.language == 'de' %} text-ink {% else %} text-mute {% endif %}">Deutsch</span>
+                <svg class="lang-check w-3.5 h-3.5 text-accent shrink-0 {% if subscriber.language != 'de' %} hidden {% endif %}"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                 </svg>
               </button>
               <button type="button" onclick="selectLang('en', 'English')"
-                      class="lang-item w-full flex items-center justify-between px-3 py-2 rounded-lg
-                             hover:bg-white/5 transition-colors text-sm" data-value="en">
-                <span class="{% if subscriber.language == 'en' %}text-white{% else %}text-gray-400{% endif %}">English</span>
-                <svg class="lang-check w-3.5 h-3.5 text-emerald-400 shrink-0 {% if subscriber.language != 'en' %}hidden{% endif %}"
+                      class="lang-item w-full flex items-center justify-between px-3 py-2 hover:bg-hover transition-colors text-sm" data-value="en">
+                <span class="{% if subscriber.language == 'en' %} text-ink {% else %} text-mute {% endif %}">English</span>
+                <svg class="lang-check w-3.5 h-3.5 text-accent shrink-0 {% if subscriber.language != 'en' %} hidden {% endif %}"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -92,41 +88,40 @@
         </div>
       </div>
 
-      <div class="border-t border-white/5"></div>
+      <div class="border-t border-line"></div>
 
       <!-- Plattformen -->
       <div>
-        <p class="text-sm font-medium text-white mb-3">{{ t('prefs_platforms_label') }}</p>
+        <p class="text-sm font-medium text-ink mb-3">{{ t('prefs_platforms_label') }}</p>
         <div class="grid grid-cols-2 gap-1">
           {% for group in platform_groups %}
-          <label class="flex items-center gap-2.5 cursor-pointer group px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors">
+          <label class="flex items-center gap-2.5 cursor-pointer group px-2 py-1.5 hover:bg-hover transition-colors">
             <input type="checkbox" name="platforms" value="{{ group }}"
                    {% if not subscriber.subscriber_platforms or group in subscriber.subscriber_platforms.split(',') %}checked{% endif %}>
-            <span class="text-sm text-gray-400 group-hover:text-white transition-colors">{{ group }}</span>
+            <span class="text-sm text-mute group-hover:text-ink transition-colors">{{ group }}</span>
           </label>
           {% endfor %}
         </div>
-        <p class="text-xs text-gray-600 mt-2">{{ t('subscribe_platforms_hint') }}</p>
+        <p class="text-xs text-mute mt-2">{{ t('subscribe_platforms_hint') }}</p>
       </div>
 
     </div>
 
     <button type="submit"
-            class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold
-                   py-2.5 rounded-xl text-sm transition-colors">
+            class="btn w-full">
       {{ t('prefs_save_btn') }}
     </button>
   </form>
 
-  <div class="mt-4 bg-gray-900 rounded-2xl border border-white/5 p-6">
-    <p class="text-sm font-medium text-white mb-1">{{ t('prefs_unsubscribe_section') }}</p>
-    <p class="text-xs text-gray-500 mb-4">{{ t('prefs_unsubscribe_text') }}</p>
+  <div class="mt-4 bg-panel border border-line p-6">
+    <p class="text-sm font-medium text-ink mb-1">{{ t('prefs_unsubscribe_section') }}</p>
+    <p class="text-xs text-mute mb-4">{{ t('prefs_unsubscribe_text') }}</p>
     <form id="form-unsub" method="post" action="/unsubscribe">
       <input type="hidden" name="token" value="{{ subscriber.token }}">
     </form>
     <button type="button"
-            onclick="showModal('{{ t('prefs_unsubscribe_section') }}', '{{ t('prefs_unsubscribe_text') }}', '{{ t('prefs_unsubscribe_btn') }}', 'bg-red-600 hover:bg-red-500 text-white', () => document.getElementById('form-unsub').submit())"
-            class="text-sm text-red-400/60 hover:text-red-400 transition-colors">
+            onclick="showModal('{{ t('prefs_unsubscribe_section') }}', '{{ t('prefs_unsubscribe_text') }}', '{{ t('prefs_unsubscribe_btn') }}', 'btn-danger', () => document.getElementById('form-unsub').submit())"
+            class="text-sm text-danger hover:text-danger transition-colors">
       {{ t('prefs_unsubscribe_btn') }}
     </button>
   </div>

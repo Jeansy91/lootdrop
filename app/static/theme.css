@@ -1,0 +1,181 @@
+/* Lootdrop "Pixel Dark" theme system.
+   Colour tokens are space separated RGB channels so Tailwind can apply alpha. */
+
+html, html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: 15 18 32;      --panel: 24 29 51;   --inset: 11 14 26;   --line: 38 45 77;
+  --hover: 38 45 77;   --ink: 238 241 255;  --mute: 141 150 189;
+  --accent: 47 227 154; --accentd: 18 135 92; --onaccent: 15 18 32;
+  --danger: 255 107 107; --warn: 255 200 61; --shadow: 7 8 15; --segoff: 38 45 77;
+  --legendary: 255 200 61; --rare: 74 168 255; --common: 185 192 204;
+  --legendary-t: 255 200 61; --rare-t: 74 168 255; --common-t: 185 192 204;
+  --ontag: 16 19 26;
+  --lg-l: #ffe58a; --lg-m: #ffc83d; --lg-d: #b57b0a;
+  --rr-l: #9fd0ff; --rr-m: #4aa8ff; --rr-d: #1f5fa8;
+  --cm-l: #e6eaf0; --cm-m: #b9c0cc; --cm-d: #737b8a;
+  --jd-l: #6ff2bd; --jd-m: #2fe39a; --jd-d: #12875c; --gw: #ffffff;
+}
+
+html[data-theme="gameboy"] {
+  color-scheme: light;
+  --bg: 155 188 15;    --panel: 198 223 122; --inset: 139 172 15; --line: 48 98 48;
+  --hover: 139 172 15; --ink: 15 56 15;      --mute: 28 72 28;
+  --accent: 15 56 15;  --accentd: 48 98 48;  --onaccent: 224 248 208;
+  --danger: 15 56 15;  --warn: 15 56 15;     --shadow: 48 98 48; --segoff: 139 172 15;
+  --legendary: 15 56 15; --rare: 48 98 48;   --common: 139 172 15;
+  --legendary-t: 15 56 15; --rare-t: 28 72 28; --common-t: 28 72 28;
+  --ontag: 224 248 208;
+  --lg-l: #306230; --lg-m: #0f380f; --lg-d: #0f380f;
+  --rr-l: #e0f8d0; --rr-m: #306230; --rr-d: #0f380f;
+  --cm-l: #e0f8d0; --cm-m: #9bbc0f; --cm-d: #306230;
+  --jd-l: #e0f8d0; --jd-m: #306230; --jd-d: #0f380f; --gw: #e0f8d0;
+}
+
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg: 244 236 216;   --panel: 252 247 233; --inset: 233 223 198; --line: 207 194 163;
+  --hover: 233 223 198; --ink: 42 36 56;     --mute: 98 88 112;
+  --accent: 14 116 108; --accentd: 8 77 72;  --onaccent: 255 255 255;
+  --danger: 176 32 32; --warn: 138 90 0;     --shadow: 207 194 163; --segoff: 207 194 163;
+  --legendary: 168 112 0; --rare: 29 90 168; --common: 98 106 122;
+  --legendary-t: 138 90 0; --rare-t: 29 90 168; --common-t: 80 88 104;
+  --ontag: 255 255 255;
+  --lg-l: #e0a82a; --lg-m: #a87000; --lg-d: #6b4500;
+  --rr-l: #5b9be0; --rr-m: #1d5aa8; --rr-d: #123a70;
+  --cm-l: #aab0bd; --cm-m: #626a7a; --cm-d: #3d4350;
+  --jd-l: #3fb5a8; --jd-m: #0e746c; --jd-d: #084d48; --gw: #ffffff;
+}
+
+/* ---------- base ---------- */
+html { background: rgb(var(--bg)); }
+body {
+  background: rgb(var(--bg)); color: rgb(var(--ink));
+  font-family: "Pixelify Sans", ui-monospace, system-ui, sans-serif;
+  font-size: 17px; line-height: 1.45;
+}
+::selection { background: rgb(var(--accent)); color: rgb(var(--onaccent)); }
+h1, h2, h3, th, .px { font-family: "Press Start 2P", ui-monospace, monospace; font-weight: 400; line-height: 1.5; letter-spacing: 0; }
+h2 { font-size: 13px; } h3 { font-size: 11px; }
+button, [type="submit"] { font-family: "Press Start 2P", ui-monospace, monospace; font-size: 10px !important; line-height: 1.6; cursor: pointer; }
+.gem, svg, img.pixel { image-rendering: pixelated; }
+:focus-visible { outline: 3px solid rgb(var(--accent)); outline-offset: 2px; }
+html[data-theme="gameboy"] :focus-visible { outline-color: rgb(var(--ink)); }
+
+/* hard-edged notched border, colour via --bc */
+.nb {
+  --bc: rgb(var(--line));
+  box-shadow: 0 -4px 0 0 var(--bc), 0 4px 0 0 var(--bc), -4px 0 0 0 var(--bc), 4px 0 0 0 var(--bc);
+  margin: 4px;
+}
+.nb-shadow { box-shadow: 0 -4px 0 0 var(--bc), 0 4px 0 0 var(--bc), -4px 0 0 0 var(--bc), 4px 0 0 0 var(--bc), 8px 12px 0 0 rgb(var(--shadow)); }
+
+/* ---------- navbar ---------- */
+.nav { background: rgb(var(--bg)); border-bottom: 4px solid rgb(var(--line)); }
+.logo { font-family: "Press Start 2P", monospace; font-size: 15px; display: flex; align-items: center; gap: 10px; color: rgb(var(--ink)); }
+.gem-jade { --gl: var(--jd-l); --gm: var(--jd-m); --gd: var(--jd-d); }
+.gem-logo { width: 33px; height: 25px; }
+.navlink { font-size: 15px; padding: 6px 8px; color: rgb(var(--mute)); text-transform: uppercase; }
+.navlink:hover { color: rgb(var(--ink)); background: rgb(var(--hover)); }
+.seg-btn { font-size: 14px; padding: 3px 8px; color: rgb(var(--mute)); text-transform: uppercase; }
+.seg-btn:hover { color: rgb(var(--ink)); }
+.seg-btn.is-on { background: rgb(var(--accent)); color: rgb(var(--onaccent)); }
+.theme-switch { display: flex; gap: 6px; }
+.theme-switch button { width: 24px; height: 24px; padding: 3px; background: rgb(var(--panel)); box-shadow: 0 0 0 2px rgb(var(--mute)); }
+.theme-switch button[aria-pressed="true"] { box-shadow: 0 0 0 2px rgb(var(--accent)), 0 0 0 4px rgb(var(--ink)); }
+.theme-switch .sw { display: block; width: 100%; height: 100%; }
+.sw-dark { background: #0f1220; box-shadow: inset -9px 0 0 0 #2fe39a; }
+.sw-gameboy { background: #9bbc0f; box-shadow: inset -9px 0 0 0 #0f380f; }
+.sw-paper { background: #f4ecd8; box-shadow: inset -9px 0 0 0 #0e746c; }
+
+/* ---------- hero ---------- */
+.hero-title { font-size: clamp(18px, 5vw, 34px); line-height: 1.4; }
+.hero-title em { font-style: normal; color: rgb(var(--accent)); }
+.cursor { display: inline-block; width: 12px; height: 1em; vertical-align: text-bottom; background: rgb(var(--accent)); animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .cursor { animation: none; }
+  * { transition: none !important; }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: block; text-align: center; padding: 12px 14px; background: rgb(var(--accent)); color: rgb(var(--onaccent));
+  font-family: "Press Start 2P", monospace; font-size: 10px; line-height: 1.6; text-transform: uppercase;
+  box-shadow: 0 4px 0 0 rgb(var(--accentd)); margin-bottom: 4px; transition: transform .05s steps(1);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 0 rgb(var(--accentd)); }
+.btn-sm { padding: 8px 10px; }
+.btn-danger { background: rgb(var(--danger)); box-shadow: 0 4px 0 0 rgb(var(--danger) / .55); }
+.btn-danger:active { box-shadow: none; }
+.btn-ghost { background: transparent; color: rgb(var(--mute)); box-shadow: 0 0 0 2px rgb(var(--line)); }
+.btn-ghost:hover { color: rgb(var(--ink)); box-shadow: 0 0 0 2px rgb(var(--mute)); }
+.btn-ghost:active { box-shadow: 0 0 0 2px rgb(var(--mute)); transform: translateY(2px); }
+html[data-theme="gameboy"] .btn-danger { background: rgb(var(--ink)); box-shadow: 0 4px 0 0 rgb(var(--accentd)); }
+.ghost-link { font-family: "Pixelify Sans", sans-serif; font-size: 15px !important; color: rgb(var(--mute)); text-align: center; padding: 2px 0; }
+.ghost-link:hover { color: rgb(var(--ink)); text-decoration: underline; }
+
+/* ---------- form controls ---------- */
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="time"], input[type="search"], select, textarea {
+  background: rgb(var(--inset)); color: rgb(var(--ink)); border: 2px solid rgb(var(--line)); padding: 8px 10px; font-family: inherit;
+}
+input::placeholder, textarea::placeholder { color: rgb(var(--mute)); opacity: .8; }
+input:focus, select:focus, textarea:focus { border-color: rgb(var(--accent)); }
+input[type="number"] { -moz-appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="checkbox"], input[type="radio"] {
+  -webkit-appearance: none; appearance: none; width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle;
+  background: rgb(var(--inset)); border: 2px solid rgb(var(--mute)); border-radius: 0; cursor: pointer; padding: 0;
+}
+input[type="checkbox"]:hover, input[type="radio"]:hover { border-color: rgb(var(--accent)); }
+input[type="checkbox"]:checked, input[type="radio"]:checked {
+  background: rgb(var(--accent)); border-color: rgb(var(--accent)); box-shadow: inset 0 0 0 3px rgb(var(--inset));
+}
+input[type="radio"]:checked { box-shadow: inset 0 0 0 4px rgb(var(--inset)); }
+
+/* ---------- panels / chips ---------- */
+.panel { background: rgb(var(--panel)); --bc: rgb(var(--line)); }
+.chip { display: inline-block; font-size: 14px; padding: 0 6px; color: rgb(var(--ink)); background: rgb(var(--inset)); box-shadow: 0 0 0 2px rgb(var(--line)); text-transform: uppercase; }
+.dd-panel { background: rgb(var(--panel)); border: 2px solid rgb(var(--mute)); box-shadow: 4px 4px 0 0 rgb(var(--shadow)); }
+
+/* ---------- giveaway cards ---------- */
+.r-legendary { --c: rgb(var(--legendary)); --ct: rgb(var(--legendary-t)); --gl: var(--lg-l); --gm: var(--lg-m); --gd: var(--lg-d); }
+.r-rare      { --c: rgb(var(--rare));      --ct: rgb(var(--rare-t));      --gl: var(--rr-l); --gm: var(--rr-m); --gd: var(--rr-d); }
+.r-common    { --c: rgb(var(--common));    --ct: rgb(var(--common-t));    --gl: var(--cm-l); --gm: var(--cm-m); --gd: var(--cm-d); }
+html[data-theme="gameboy"] .r-common { --ontag: 15 56 15; }
+.gx-h { fill: var(--gl); } .gx-m { fill: var(--gm); } .gx-D { fill: var(--gd); } .gx-w { fill: var(--gw); }
+.gem { display: block; }
+.gem-card { width: 108px; height: 81px; }
+
+.game-card {
+  position: relative; display: flex; flex-direction: column; background: rgb(var(--panel)); padding: 18px; margin: 4px; cursor: pointer;
+  box-shadow: 0 -4px 0 0 var(--c), 0 4px 0 0 var(--c), -4px 0 0 0 var(--c), 4px 0 0 0 var(--c), 8px 12px 0 0 rgb(var(--shadow));
+  transition: transform .08s steps(1);
+}
+.game-card:hover { transform: translate(-2px, -2px); }
+.game-card:focus-visible { outline-offset: 8px; }
+.game-card.is-claimed { --c: rgb(var(--line)); --ct: rgb(var(--mute)); opacity: .7; }
+.game-card.is-claimed .tag { background: rgb(var(--mute)); color: rgb(var(--bg)); }
+.tag {
+  position: absolute; top: -14px; left: 16px; background: var(--c); color: rgb(var(--ontag));
+  font-family: "Press Start 2P", monospace; font-size: 9px; line-height: 1; padding: 6px 8px; text-transform: uppercase;
+}
+.art { height: 112px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; background: rgb(var(--inset)); box-shadow: inset 0 0 0 4px rgb(var(--line)); overflow: hidden; }
+.art img { width: 100%; height: 100%; object-fit: cover; }
+.card-title { font-family: "Press Start 2P", monospace; font-size: 12px; line-height: 1.6; min-height: 40px; color: var(--ct); overflow-wrap: anywhere; text-transform: uppercase; }
+.card-plat { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; min-height: 26px; }
+.price { font-size: 20px; }
+.price s { color: rgb(var(--mute)); }
+.free-badge { color: rgb(var(--accent)); font-weight: 600; margin-left: 6px; text-transform: uppercase; }
+.game-card.is-claimed .free-badge { color: rgb(var(--mute)); }
+.timeleft { margin: 10px 0 16px; font-size: 14px; color: rgb(var(--mute)); text-transform: uppercase; }
+.bar { display: flex; gap: 3px; margin-top: 6px; }
+.bar i { flex: 1; height: 10px; background: rgb(var(--segoff)); }
+.bar i.on { background: var(--c); }
+.modal-card { background: rgb(var(--panel)); }
+.modal-badge { color: rgb(var(--accent)); }
+.modal-badge.is-claimed { color: rgb(var(--mute)); }
+
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 8px; top: 8px; z-index: 200; background: rgb(var(--accent)); color: rgb(var(--onaccent)); padding: 8px; }
+h1.text-2xl { font-size: 18px; }

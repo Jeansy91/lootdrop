@@ -2,12 +2,12 @@
 {% block content %}
 
 <div class="mb-8">
-  <h1 class="text-2xl font-bold text-white">{{ t('admin_dashboard_title') }}</h1>
-  <p class="text-gray-500 text-sm mt-1">{{ t('admin_dashboard_subtitle') }}</p>
+  <h1 class="text-2xl font-bold text-ink">{{ t('admin_dashboard_title') }}</h1>
+  <p class="text-mute text-sm mt-1">{{ t('admin_dashboard_subtitle') }}</p>
 </div>
 
 {% if message %}
-<div class="mb-6 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
+<div class="mb-6 px-4 py-3 bg-accent/10 border border-accent text-accent text-sm">
   {{ message }}
 </div>
 {% endif %}
@@ -17,70 +17,68 @@
 
   <!-- Giveaways -->
   <a href="/admin/giveaways"
-     class="bg-gray-900 rounded-2xl p-5 border border-white/5 hover:border-emerald-500/30
-            hover:bg-white/[0.02] transition-all group flex flex-col">
-    <p class="text-gray-500 text-xs uppercase tracking-wider mb-3">{{ t('admin_stats_giveaways') }}</p>
-    <p class="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mt-auto">{{ giveaway_count }}</p>
+     class="bg-panel p-5 border border-line hover:border-accent hover:bg-hover transition-all group flex flex-col">
+    <p class="text-mute text-xs uppercase tracking-wider mb-3">{{ t('admin_stats_giveaways') }}</p>
+    <p class="text-3xl font-bold text-ink group-hover:text-accent transition-colors mt-auto">{{ giveaway_count }}</p>
   </a>
 
   <!-- Subscribers -->
   <a href="/admin/subscribers"
-     class="bg-gray-900 rounded-2xl p-5 border border-white/5 hover:border-emerald-500/30
-            hover:bg-white/[0.02] transition-all group flex flex-col">
-    <p class="text-gray-500 text-xs uppercase tracking-wider mb-3">{{ t('admin_stats_subscribers') }}</p>
-    <p class="text-3xl font-bold text-white group-hover:text-emerald-400 transition-colors mt-auto">{{ subscriber_count }}</p>
+     class="bg-panel p-5 border border-line hover:border-accent hover:bg-hover transition-all group flex flex-col">
+    <p class="text-mute text-xs uppercase tracking-wider mb-3">{{ t('admin_stats_subscribers') }}</p>
+    <p class="text-3xl font-bold text-ink group-hover:text-accent transition-colors mt-auto">{{ subscriber_count }}</p>
   </a>
 
   <!-- Sync Interval -->
-  <div class="bg-gray-900 rounded-2xl p-5 border border-white/5 flex flex-col">
+  <div class="bg-panel p-5 border border-line flex flex-col">
     <div class="flex items-start justify-between mb-3">
-      <p class="text-gray-500 text-xs uppercase tracking-wider">{{ t('admin_sync_interval') }}</p>
+      <p class="text-mute text-xs uppercase tracking-wider">{{ t('admin_sync_interval') }}</p>
       <button onclick="openEditModal('sync')"
-              class="text-gray-600 hover:text-emerald-400 transition-colors p-0.5 rounded">
+              class="text-mute hover:text-accent transition-colors p-0.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487a2.032 2.032 0 112.651 2.651L7.5 19.152l-4 1 1-4 12.362-11.665z"/>
         </svg>
       </button>
     </div>
-    <p class="text-3xl font-bold text-white mt-auto">{{ sync_interval }}<span class="text-base text-gray-500 font-normal ml-1">min</span></p>
+    <p class="text-3xl font-bold text-ink mt-auto">{{ sync_interval }}<span class="text-base text-mute font-normal ml-1">min</span></p>
   </div>
 
   <!-- Email Time -->
-  <div class="bg-gray-900 rounded-2xl p-5 border border-white/5 flex flex-col">
+  <div class="bg-panel p-5 border border-line flex flex-col">
     <div class="flex items-start justify-between mb-3">
-      <p class="text-gray-500 text-xs uppercase tracking-wider">{{ t('admin_email_label') }}</p>
+      <p class="text-mute text-xs uppercase tracking-wider">{{ t('admin_email_label') }}</p>
       <button onclick="openEditModal('email')"
-              class="text-gray-600 hover:text-emerald-400 transition-colors p-0.5 rounded">
+              class="text-mute hover:text-accent transition-colors p-0.5">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487a2.032 2.032 0 112.651 2.651L7.5 19.152l-4 1 1-4 12.362-11.665z"/>
         </svg>
       </button>
     </div>
-    <p class="text-3xl font-bold text-white mt-auto">{{ '%02d' % email_hour }}:{{ '%02d' % email_minute }}<span class="text-base text-gray-500 font-normal ml-1">UTC</span></p>
+    <p class="text-3xl font-bold text-ink mt-auto">{{ '%02d' % email_hour }}:{{ '%02d' % email_minute }}<span class="text-base text-mute font-normal ml-1">UTC</span></p>
   </div>
 
 </div>
 
 <!-- Actions -->
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-  <div class="bg-gray-900 rounded-2xl p-5 border border-white/5">
-    <p class="text-sm font-semibold text-white mb-1">{{ t('refresh_giveaways') }}</p>
-    <p class="text-xs text-gray-500 mb-4">{{ t('admin_refresh_hint') }}</p>
+  <div class="bg-panel p-5 border border-line">
+    <p class="text-sm font-semibold text-ink mb-1">{{ t('refresh_giveaways') }}</p>
+    <p class="text-xs text-mute mb-4">{{ t('admin_refresh_hint') }}</p>
     <form method="post" action="/admin/refresh">
       <button type="submit"
-              class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+              class="btn btn-ghost btn-sm">
         {{ t('admin_sync_now') }}
       </button>
     </form>
   </div>
 
-  <div class="bg-gray-900 rounded-2xl p-5 border border-white/5">
-    <p class="text-sm font-semibold text-white mb-1">{{ t('admin_trigger_email') }}</p>
-    <p class="text-xs text-gray-500 mb-4">{{ t('admin_send_hint') }}</p>
+  <div class="bg-panel p-5 border border-line">
+    <p class="text-sm font-semibold text-ink mb-1">{{ t('admin_trigger_email') }}</p>
+    <p class="text-xs text-mute mb-4">{{ t('admin_send_hint') }}</p>
     <form id="form-send-email" method="post" action="/admin/send-email"></form>
     <button type="button"
-            onclick="showModal('{{ t('admin_send_confirm_title') }}', '{{ t('admin_send_confirm_text') }}', '{{ t('admin_send_confirm_btn') }}', 'bg-emerald-600 hover:bg-emerald-500 text-white', () => document.getElementById('form-send-email').submit())"
-            class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+            onclick="showModal('{{ t('admin_send_confirm_title') }}', '{{ t('admin_send_confirm_text') }}', '{{ t('admin_send_confirm_btn') }}', '', () => document.getElementById('form-send-email').submit())"
+            class="btn btn-sm">
       {{ t('admin_send_btn') }}
     </button>
   </div>
@@ -88,33 +86,33 @@
 
 <!-- Edit Sync Modal -->
 <div id="edit-sync-overlay"
-     class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+     class="hidden fixed inset-0 bg-bg/80 z-[100] flex items-center justify-center p-4"
      onclick="if(event.target===this)closeEditModal('sync')">
-  <div class="bg-gray-900 border border-white/10 rounded-2xl p-6 w-full max-w-xs shadow-2xl">
-    <h3 class="text-base font-semibold text-white mb-1">{{ t('admin_sync_interval') }}</h3>
-    <p class="text-xs text-gray-500 mb-5">{{ t('admin_sync_question') }}</p>
+  <div class="bg-panel border border-line p-6 w-full max-w-xs shadow-2xl">
+    <h3 class="text-base font-semibold text-ink mb-1">{{ t('admin_sync_interval') }}</h3>
+    <p class="text-xs text-mute mb-5">{{ t('admin_sync_question') }}</p>
     <form method="post" action="/admin/settings">
       <input type="hidden" name="email_hour"   value="{{ email_hour }}">
       <input type="hidden" name="email_minute" value="{{ email_minute }}">
       <div class="flex items-center gap-2 mb-6">
-        <div class="flex items-center bg-gray-800 border border-white/10 rounded-lg overflow-hidden focus-within:border-emerald-500 transition-colors">
+        <div class="flex items-center bg-inset border border-line overflow-hidden focus-within:border-accent transition-colors">
           <button type="button" onclick="stepInput('modal-sync', -1)"
-                  class="px-3 py-2 text-gray-500 hover:text-white hover:bg-white/5 transition-colors leading-none select-none">−</button>
+                  class="px-3 py-2 text-mute hover:text-ink hover:bg-hover transition-colors leading-none select-none">−</button>
           <input type="number" name="sync_interval" min="1" max="1440" value="{{ sync_interval }}"
                  id="modal-sync"
-                 class="w-14 bg-transparent py-2 text-white text-sm text-center focus:outline-none">
+                 class="w-14 bg-transparent py-2 text-ink text-sm text-center focus:outline-none">
           <button type="button" onclick="stepInput('modal-sync', 1)"
-                  class="px-3 py-2 text-gray-500 hover:text-white hover:bg-white/5 transition-colors leading-none select-none">+</button>
+                  class="px-3 py-2 text-mute hover:text-ink hover:bg-hover transition-colors leading-none select-none">+</button>
         </div>
-        <span class="text-gray-500 text-sm">min</span>
+        <span class="text-mute text-sm">min</span>
       </div>
       <div class="flex gap-3 justify-end">
         <button type="button" onclick="closeEditModal('sync')"
-                class="text-sm text-gray-400 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5">
+                class="btn btn-ghost btn-sm">
           {{ t('common_cancel') }}
         </button>
         <button type="submit"
-                class="text-sm bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                class="btn btn-sm">
           {{ t('admin_settings_save') }}
         </button>
       </div>
@@ -124,42 +122,42 @@
 
 <!-- Edit Email Modal -->
 <div id="edit-email-overlay"
-     class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+     class="hidden fixed inset-0 bg-bg/80 z-[100] flex items-center justify-center p-4"
      onclick="if(event.target===this)closeEditModal('email')">
-  <div class="bg-gray-900 border border-white/10 rounded-2xl p-6 w-full max-w-xs shadow-2xl">
-    <h3 class="text-base font-semibold text-white mb-1">{{ t('admin_email_time_title') }}</h3>
-    <p class="text-xs text-gray-500 mb-5">{{ t('admin_email_time_hint') }}</p>
+  <div class="bg-panel border border-line p-6 w-full max-w-xs shadow-2xl">
+    <h3 class="text-base font-semibold text-ink mb-1">{{ t('admin_email_time_title') }}</h3>
+    <p class="text-xs text-mute mb-5">{{ t('admin_email_time_hint') }}</p>
     <form method="post" action="/admin/settings">
       <input type="hidden" name="sync_interval" value="{{ sync_interval }}">
       <div class="flex items-center gap-2 mb-6">
-        <div class="flex items-center bg-gray-800 border border-white/10 rounded-lg overflow-hidden focus-within:border-emerald-500 transition-colors">
+        <div class="flex items-center bg-inset border border-line overflow-hidden focus-within:border-accent transition-colors">
           <button type="button" onclick="stepInput('modal-email-hour', -1)"
-                  class="px-3 py-2 text-gray-500 hover:text-white hover:bg-white/5 transition-colors leading-none select-none">−</button>
+                  class="px-3 py-2 text-mute hover:text-ink hover:bg-hover transition-colors leading-none select-none">−</button>
           <input type="number" name="email_hour" min="0" max="23" value="{{ email_hour }}"
                  id="modal-email-hour"
-                 class="w-12 bg-transparent py-2 text-white text-sm text-center focus:outline-none">
+                 class="w-12 bg-transparent py-2 text-ink text-sm text-center focus:outline-none">
           <button type="button" onclick="stepInput('modal-email-hour', 1)"
-                  class="px-3 py-2 text-gray-500 hover:text-white hover:bg-white/5 transition-colors leading-none select-none">+</button>
+                  class="px-3 py-2 text-mute hover:text-ink hover:bg-hover transition-colors leading-none select-none">+</button>
         </div>
-        <span class="text-gray-400 font-bold">:</span>
-        <div class="flex items-center bg-gray-800 border border-white/10 rounded-lg overflow-hidden focus-within:border-emerald-500 transition-colors">
+        <span class="text-mute font-bold">:</span>
+        <div class="flex items-center bg-inset border border-line overflow-hidden focus-within:border-accent transition-colors">
           <button type="button" onclick="stepInput('modal-email-minute', -1)"
-                  class="px-3 py-2 text-gray-500 hover:text-white hover:bg-white/5 transition-colors leading-none select-none">−</button>
+                  class="px-3 py-2 text-mute hover:text-ink hover:bg-hover transition-colors leading-none select-none">−</button>
           <input type="number" name="email_minute" min="0" max="59" value="{{ '%02d' % email_minute }}"
                  id="modal-email-minute"
-                 class="w-12 bg-transparent py-2 text-white text-sm text-center focus:outline-none">
+                 class="w-12 bg-transparent py-2 text-ink text-sm text-center focus:outline-none">
           <button type="button" onclick="stepInput('modal-email-minute', 1)"
-                  class="px-3 py-2 text-gray-500 hover:text-white hover:bg-white/5 transition-colors leading-none select-none">+</button>
+                  class="px-3 py-2 text-mute hover:text-ink hover:bg-hover transition-colors leading-none select-none">+</button>
         </div>
-        <span class="text-gray-500 text-sm">UTC</span>
+        <span class="text-mute text-sm">UTC</span>
       </div>
       <div class="flex gap-3 justify-end">
         <button type="button" onclick="closeEditModal('email')"
-                class="text-sm text-gray-400 hover:text-white transition-colors px-4 py-2 rounded-lg hover:bg-white/5">
+                class="btn btn-ghost btn-sm">
           {{ t('common_cancel') }}
         </button>
         <button type="submit"
-                class="text-sm bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                class="btn btn-sm">
           {{ t('admin_settings_save') }}
         </button>
       </div>
