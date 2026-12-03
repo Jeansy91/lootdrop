@@ -6,7 +6,7 @@ import unittest
 import httpx
 
 _test_data = tempfile.TemporaryDirectory()
-os.environ["DATABASE_PATH"] = os.path.join(_test_data.name, "lootdrop.db")
+os.environ.setdefault("DATABASE_PATH", os.path.join(_test_data.name, "lootdrop.db"))
 
 from app.config import settings
 from app.database import create_db_and_tables, engine

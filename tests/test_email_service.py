@@ -1,5 +1,10 @@
+import os
+import tempfile
 import unittest
 from types import SimpleNamespace
+
+_test_data = tempfile.TemporaryDirectory()
+os.environ.setdefault("DATABASE_PATH", os.path.join(_test_data.name, "lootdrop.db"))
 
 from app.services.email_service import _render, rarity_tag
 
