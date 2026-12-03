@@ -1,7 +1,7 @@
 /* Lootdrop "Pixel Dark" theme system.
    Colour tokens are space separated RGB channels so Tailwind can apply alpha. */
 
-@font-face { font-family: "Loot Digits"; src: url("/static/fonts/press-start-2p-digits.woff2") format("woff2"); font-display: swap; unicode-range: U+24-25, U+2B-3A; size-adjust: 62%; }
+@font-face { font-family: "Loot Digits"; src: url("/static/fonts/press-start-2p-digits.woff2") format("woff2"); font-display: swap; unicode-range: U+24-25, U+2B-3A; size-adjust: 72%; }
 
 html, html[data-theme="dark"] {
   color-scheme: dark;
@@ -181,3 +181,7 @@ html[data-theme="gameboy"] .r-common { --ontag: 15 56 15; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 8px; top: 8px; z-index: 200; background: rgb(var(--accent)); color: rgb(var(--onaccent)); padding: 8px; }
 h1.text-2xl { font-size: 18px; }
+
+/* Admin stat cards: value and unit share one baseline, same line height in every card */
+.stat-value { display: flex; align-items: baseline; gap: 0.5rem; line-height: 1; min-height: 1em; }
+.stat-unit { font-size: 0.5em; line-height: 1; color: rgb(var(--mute)); font-weight: 400; }

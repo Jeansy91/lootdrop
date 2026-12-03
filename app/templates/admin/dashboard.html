@@ -19,14 +19,14 @@
   <a href="/admin/giveaways"
      class="bg-panel p-5 border border-line hover:border-accent hover:bg-hover transition-all group flex flex-col">
     <p class="text-mute text-xs uppercase tracking-wider mb-3">{{ t('admin_stats_giveaways') }}</p>
-    <p class="text-3xl font-bold text-ink group-hover:text-accent transition-colors mt-auto">{{ giveaway_count }}</p>
+    <p class="stat-value text-3xl font-bold text-ink group-hover:text-accent transition-colors mt-auto">{{ giveaway_count }}</p>
   </a>
 
   <!-- Subscribers -->
   <a href="/admin/subscribers"
      class="bg-panel p-5 border border-line hover:border-accent hover:bg-hover transition-all group flex flex-col">
     <p class="text-mute text-xs uppercase tracking-wider mb-3">{{ t('admin_stats_subscribers') }}</p>
-    <p class="text-3xl font-bold text-ink group-hover:text-accent transition-colors mt-auto">{{ subscriber_count }}</p>
+    <p class="stat-value text-3xl font-bold text-ink group-hover:text-accent transition-colors mt-auto">{{ subscriber_count }}</p>
   </a>
 
   <!-- Sync Interval -->
@@ -40,7 +40,7 @@
         </svg>
       </button>
     </div>
-    <p class="text-3xl font-bold text-ink mt-auto">{{ sync_interval }}<span class="text-base text-mute font-normal ml-1">min</span></p>
+    <p class="stat-value text-3xl font-bold text-ink mt-auto">{{ sync_interval }}<span class="stat-unit">min</span></p>
   </div>
 
   <!-- Email Time -->
@@ -54,7 +54,7 @@
         </svg>
       </button>
     </div>
-    <p class="text-3xl font-bold text-ink mt-auto">{{ '%02d' % email_hour }}:{{ '%02d' % email_minute }}<span class="text-base text-mute font-normal ml-1">UTC</span></p>
+    <p class="stat-value text-3xl font-bold text-ink mt-auto">{{ '%02d' % email_hour }}:{{ '%02d' % email_minute }}<span class="stat-unit">UTC</span></p>
   </div>
 
 </div>
