@@ -1,6 +1,8 @@
 /* Lootdrop "Pixel Dark" theme system.
    Colour tokens are space separated RGB channels so Tailwind can apply alpha. */
 
+@font-face { font-family: "Loot Digits"; src: url("/static/fonts/press-start-2p-digits.woff2") format("woff2"); font-display: swap; unicode-range: U+24-25, U+2B-3A; size-adjust: 62%; }
+
 html, html[data-theme="dark"] {
   color-scheme: dark;
   --bg: 15 18 32;      --panel: 24 29 51;   --inset: 11 14 26;   --line: 38 45 77;
@@ -50,7 +52,7 @@ html[data-theme="paper"] {
 html { background: rgb(var(--bg)); }
 body {
   background: rgb(var(--bg)); color: rgb(var(--ink));
-  font-family: "VT323", "Pixelify Sans", ui-monospace, system-ui, sans-serif;
+  font-family: "Loot Digits", "Pixelify Sans", ui-monospace, system-ui, sans-serif;
   font-size: 17px; line-height: 1.45;
 }
 ::selection { background: rgb(var(--accent)); color: rgb(var(--onaccent)); }
@@ -112,7 +114,7 @@ html[data-theme="gameboy"] :focus-visible { outline-color: rgb(var(--ink)); }
 .btn-ghost:hover { color: rgb(var(--ink)); box-shadow: 0 0 0 2px rgb(var(--mute)); }
 .btn-ghost:active { box-shadow: 0 0 0 2px rgb(var(--mute)); transform: translateY(2px); }
 html[data-theme="gameboy"] .btn-danger { background: rgb(var(--ink)); box-shadow: 0 4px 0 0 rgb(var(--accentd)); }
-.ghost-link { font-family: "VT323", "Pixelify Sans", sans-serif; font-size: 15px !important; color: rgb(var(--mute)); text-align: center; padding: 2px 0; }
+.ghost-link { font-family: "Loot Digits", "Pixelify Sans", sans-serif; font-size: 15px !important; color: rgb(var(--mute)); text-align: center; padding: 2px 0; }
 .ghost-link:hover { color: rgb(var(--ink)); text-decoration: underline; }
 
 /* ---------- form controls ---------- */
