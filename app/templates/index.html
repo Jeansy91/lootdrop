@@ -1,150 +1,104 @@
 {% extends "base.html" %}
 {% block content %}
 
+<!-- Hero -->
+<header class="pt-8 pb-6">
+  <h1 class="hero-title text-ink">{{ t('hero_loot') | upper }} <em>{{ t('hero_dropped') | upper }}</em></h1>
+  <p class="mt-4 text-mute uppercase">{{ giveaways|length }} {{ t('hero_found') }} <span class="cursor" aria-hidden="true"></span></p>
+</header>
+
 <!-- Filter -->
-<div class="flex flex-wrap gap-2 mb-6 sticky top-[57px] z-40 bg-gray-900/80 backdrop-blur-md mt-0 pt-3 pb-3 -mx-6 px-6">
+<div class="flex flex-wrap gap-3 mb-8 sm:sticky sm:top-[60px] z-40 bg-bg py-3 -mx-4 px-4 sm:-mx-6 sm:px-6">
 
-  <div class="relative" id="dd-system">
-    <button onclick="toggleDropdown('system')" id="dd-system-btn"
-            class="flex items-center justify-between gap-8 bg-gray-800 border border-white/10 rounded-lg
-                   px-3 py-2 text-sm text-white hover:border-emerald-500/50 transition-colors min-w-[180px]">
-      <span id="dd-system-label">{{ t('filter_system') }}: {{ t('filter_all') }}</span>
-      <svg id="dd-system-chevron" class="w-3.5 h-3.5 text-gray-500 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+  {% for name, label_key, groups, minw in [('system', 'filter_system', system_groups, 'min-w-[180px]'), ('store', 'filter_store', store_groups, 'min-w-[160px]')] %}
+  <div class="relative max-w-full" id="dd-{{ name }}">
+    <button onclick="toggleDropdown('{{ name }}')" id="dd-{{ name }}-btn" type="button"
+            aria-haspopup="true"
+            class="flex items-center justify-between gap-6 bg-inset border border-mute px-3 py-2 text-ink
+                   hover:border-accent transition-colors {{ minw }}">
+      <span id="dd-{{ name }}-label" class="font-sans text-base" style="font-family:'Pixelify Sans',sans-serif">{{ t(label_key) }}: {{ t('filter_all') }}</span>
+      <svg id="dd-{{ name }}-chevron" class="w-3.5 h-3.5 text-mute transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" shape-rendering="crispEdges">
+        <path stroke-linecap="square" stroke-width="3" d="M5 9l7 7 7-7"/>
       </svg>
     </button>
-    <div id="dd-system-panel"
-         class="hidden absolute left-0 top-full mt-1.5 z-50 bg-gray-900 border border-white/10
-                rounded-xl shadow-2xl overflow-hidden min-w-[200px]">
+    <div id="dd-{{ name }}-panel" class="hidden absolute left-0 top-full mt-2 z-50 dd-panel min-w-[200px] max-h-[60vh] overflow-y-auto">
       <div class="p-1.5">
-        <label class="dd-item system-item flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors hover:bg-white/5">
-          <input type="checkbox" value="__all__" checked onchange="onFilterChange('system', this)" class="system-cb">
-          <span class="text-sm text-gray-400">{{ t('filter_all') }}</span>
+        <label class="dd-item {{ name }}-item flex items-center gap-2.5 px-3 py-2 cursor-pointer transition-colors hover:bg-hover">
+          <input type="checkbox" value="__all__" checked onchange="onFilterChange('{{ name }}', this)" class="{{ name }}-cb">
+          <span class="text-ink">{{ t('filter_all') }}</span>
         </label>
-        <div class="border-t border-white/5 my-1 mx-1"></div>
-        {% for group in system_groups %}
-        <label class="dd-item system-item flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors hover:bg-white/5">
-          <input type="checkbox" value="{{ group }}" onchange="onFilterChange('system', this)" class="system-cb">
-          <span class="text-sm text-gray-400">{{ group }}</span>
+        <div class="border-t-2 border-line my-1 mx-1"></div>
+        {% for group in groups %}
+        <label class="dd-item {{ name }}-item flex items-center gap-2.5 px-3 py-2 cursor-pointer transition-colors hover:bg-hover">
+          <input type="checkbox" value="{{ group }}" onchange="onFilterChange('{{ name }}', this)" class="{{ name }}-cb">
+          <span class="text-ink">{{ group }}</span>
         </label>
         {% endfor %}
       </div>
     </div>
   </div>
-
-  <div class="relative" id="dd-store">
-    <button onclick="toggleDropdown('store')" id="dd-store-btn"
-            class="flex items-center justify-between gap-8 bg-gray-800 border border-white/10 rounded-lg
-                   px-3 py-2 text-sm text-white hover:border-emerald-500/50 transition-colors min-w-[160px]">
-      <span id="dd-store-label">{{ t('filter_store') }}: {{ t('filter_all') }}</span>
-      <svg id="dd-store-chevron" class="w-3.5 h-3.5 text-gray-500 transition-transform duration-150 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-      </svg>
-    </button>
-    <div id="dd-store-panel"
-         class="hidden absolute left-0 top-full mt-1.5 z-50 bg-gray-900 border border-white/10
-                rounded-xl shadow-2xl overflow-hidden min-w-[180px]">
-      <div class="p-1.5">
-        <label class="dd-item store-item flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors hover:bg-white/5">
-          <input type="checkbox" value="__all__" checked onchange="onFilterChange('store', this)" class="store-cb">
-          <span class="text-sm text-gray-400">{{ t('filter_all') }}</span>
-        </label>
-        <div class="border-t border-white/5 my-1 mx-1"></div>
-        {% for group in store_groups %}
-        <label class="dd-item store-item flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-colors hover:bg-white/5">
-          <input type="checkbox" value="{{ group }}" onchange="onFilterChange('store', this)" class="store-cb">
-          <span class="text-sm text-gray-400">{{ group }}</span>
-        </label>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
+  {% endfor %}
 
 </div>
 
 {% if giveaways %}
 
-<p id="no-results" class="hidden text-center py-16 text-gray-500">{{ t('no_giveaways') }}</p>
+<p id="no-results" class="hidden text-center py-16 text-mute">{{ t('no_giveaways') }}</p>
 
-{% set colors = {
-  "Steam":             "bg-blue-900/60 text-blue-300 border-blue-700",
-  "Epic Games Store":  "bg-slate-700/60 text-slate-200 border-slate-500",
-  "GOG":               "bg-purple-900/60 text-purple-300 border-purple-700",
-  "Ubisoft Connect":   "bg-sky-900/60 text-sky-300 border-sky-700",
-  "PC":                "bg-zinc-700/60 text-zinc-300 border-zinc-500",
-  "itch.io":           "bg-red-900/60 text-red-300 border-red-700",
-  "IndieGala":         "bg-orange-900/60 text-orange-300 border-orange-700",
-  "PS5":               "bg-blue-800/60 text-blue-200 border-blue-600",
-  "PS4":               "bg-blue-800/60 text-blue-200 border-blue-600",
-  "Xbox Series X/S":   "bg-green-900/60 text-green-300 border-green-700",
-  "Xbox One":          "bg-green-900/60 text-green-300 border-green-700",
-  "Nintendo Switch":   "bg-red-800/60 text-red-200 border-red-600",
-  "Android":           "bg-lime-900/60 text-lime-300 border-lime-700",
-  "iOS":               "bg-gray-600/60 text-gray-200 border-gray-500",
-  "VR":                "bg-violet-900/60 text-violet-300 border-violet-700",
-} %}
-
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="game-grid">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 px-1" id="game-grid">
   {% for game in giveaways %}
   {% set game_platforms = game.platforms.split(', ') if game.platforms else [] %}
-  <div class="game-card bg-gray-800 rounded-xl overflow-hidden border border-gray-700
-              hover:border-emerald-500 transition-colors flex flex-col cursor-pointer"
+  {% set m = meta[game.id] %}
+  {% set has_worth = game.worth and game.worth not in ('N/A', '$0.00', '') %}
+  <div class="game-card r-{{ m.rarity }}"
        data-platforms="{{ game.platforms }}"
        data-id="{{ game.id }}"
+       data-rarity="{{ m.rarity }}"
+       tabindex="0"
+       onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openModal(this)}"
        onclick="openModal(this)">
 
-    {% if game.thumbnail %}
-    <div class="relative">
-      <img src="{{ game.thumbnail }}" alt="{{ game.title }}"
-           class="w-full aspect-[16/9] object-cover">
-      <span class="free-badge absolute top-2 left-2 bg-emerald-500 text-white text-xs font-bold px-2 py-1 rounded">
-        {{ t('card_free') }}
-      </span>
-      {% if game.worth and game.worth not in ('N/A', '$0.00', '') %}
-      <span class="absolute top-2 right-2 bg-gray-900/80 text-gray-300 text-xs px-2 py-1 rounded">
-        {{ game.worth }}
-      </span>
+    <span class="tag">{{ t('rarity_' ~ m.rarity) }}</span>
+
+    <div class="art">
+      {% if game.thumbnail %}
+      <img src="{{ game.thumbnail }}" alt="" loading="lazy">
+      {% else %}
+      {{ gem('gem-card') }}
       {% endif %}
     </div>
-    {% endif %}
 
-    <div class="p-4 flex flex-col flex-1">
-      <h2 class="text-white font-semibold text-base leading-tight mb-2">{{ game.title }}</h2>
+    <h2 class="card-title">{{ game.title }}</h2>
 
-      {% if game_platforms %}
-      <div class="flex flex-wrap gap-1 mb-3">
-        {% for p in game_platforms %}
-        {% set cls = colors.get(p, "bg-gray-700/60 text-gray-300 border-gray-600") %}
-        <span class="text-xs px-2 py-0.5 rounded border {{ cls }}">{{ p }}</span>
-        {% endfor %}
+    <div class="card-plat">
+      {% for p in game_platforms %}<span class="chip">{{ p }}</span>{% endfor %}
+    </div>
+
+    <p class="price mb-1">
+      {% if has_worth %}<s>{{ game.worth }}</s>{% endif %}
+      <b class="free-badge">{{ t('card_free') }}</b>
+    </p>
+
+    <div class="timeleft">
+      <span>{{ t('card_time_left') }} {% if m.unlimited %}{{ t('card_no_limit') }}{% else %}{{ m.label_date }}{% endif %}</span>
+      <div class="bar" role="img" aria-label="{{ t('card_segments_label')|replace('{n}', m.segments|string) }}">
+        {% for i in range(10) %}<i class="{% if i < m.segments %}on{% endif %}"></i>{% endfor %}
       </div>
+    </div>
+
+    <div class="mt-auto flex flex-col gap-2">
+      {% if game.open_giveaway_url %}
+      <a href="{{ game.open_giveaway_url }}"
+         target="_blank" rel="noopener noreferrer"
+         onclick="event.stopPropagation(); markClaimed({{ game.id }})"
+         class="btn">
+        {{ t('card_claim') }} &#9654;
+      </a>
       {% endif %}
-
-      <p class="text-xs text-gray-500 mb-4">
-        {% if game.end_date and game.end_date != 'N/A' %}
-          {{ t('card_until') }}: {{ game.end_date }}
-        {% else %}
-          {{ t('card_unlimited') }}
-        {% endif %}
-      </p>
-
-      <div class="mt-auto flex flex-col gap-2">
-        {% if game.open_giveaway_url %}
-        <a href="{{ game.open_giveaway_url }}"
-           target="_blank" rel="noopener noreferrer"
-           onclick="event.stopPropagation(); markClaimed({{ game.id }})"
-           class="block text-center bg-emerald-600 hover:bg-emerald-500
-                  text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">
-          {{ t('card_claim') }} →
-        </a>
-        {% endif %}
-        <button onclick="event.stopPropagation(); toggleClaim({{ game.id }})"
-                class="claim-toggle-btn w-full text-center text-xs px-4 py-1.5 rounded-lg border
-                       border-gray-600 text-gray-400 hover:border-emerald-500 hover:text-emerald-400
-                       transition-colors">
-          {{ t('card_mark_claimed') }}
-        </button>
-      </div>
+      <button onclick="event.stopPropagation(); toggleClaim({{ game.id }})" type="button"
+              class="claim-toggle-btn ghost-link">
+        {{ t('card_mark_claimed') }}
+      </button>
     </div>
 
   </div>
@@ -152,8 +106,8 @@
 </div>
 
 {% else %}
-<div class="text-center py-24 text-gray-500">
-  <div class="text-6xl mb-4">🎮</div>
+<div class="text-center py-24 text-mute">
+  {{ gem('gem-jade gem-card mx-auto mb-6') }}
   <p class="text-lg">{{ t('no_giveaways') }}</p>
 </div>
 {% endif %}
@@ -176,54 +130,49 @@
 <!-- Modal -->
 <div id="game-modal"
      class="hidden fixed inset-0 z-50 flex items-center justify-center p-4"
+     role="dialog" aria-modal="true" aria-labelledby="game-modal-title"
      onclick="if(event.target===this)closeGameModal()">
-  <div class="absolute inset-0 bg-black/70 backdrop-blur-sm pointer-events-none"></div>
+  <div class="absolute inset-0 bg-bg/80 pointer-events-none"></div>
 
-  <div class="relative bg-gray-800 border border-gray-700 rounded-2xl shadow-2xl
-              w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+  <div class="modal-card nb nb-shadow relative w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden"
+       style="--bc: rgb(var(--accent))">
 
     <div id="modal-image-wrap" class="relative flex-shrink-0">
       <img id="modal-image" src="" alt="" class="w-full aspect-[16/7] object-cover">
-      <div class="absolute inset-0 bg-gradient-to-t from-gray-800/80 to-transparent pointer-events-none"></div>
-      <button onclick="closeGameModal()"
-              class="absolute top-3 right-3 bg-gray-900/70 hover:bg-gray-900 text-white
-                     rounded-full w-8 h-8 flex items-center justify-center transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
       <div class="absolute bottom-3 left-3 flex gap-2 items-center flex-wrap">
-        <span id="modal-free-badge" class="text-white text-xs font-bold px-2 py-1 rounded bg-emerald-500"></span>
-        <span id="modal-worth" class="bg-gray-900/80 text-gray-300 text-xs px-2 py-1 rounded hidden"></span>
+        <span id="modal-free-badge" class="modal-badge px-2 py-1 bg-panel border border-line px"></span>
+        <span id="modal-worth" class="chip hidden"></span>
       </div>
     </div>
 
     <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-4">
-      <h2 id="modal-title" class="text-white text-xl font-bold leading-tight"></h2>
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="game-modal-title" class="text-ink text-base leading-snug"></h2>
+        <button onclick="closeGameModal()" type="button" aria-label="Close"
+                class="btn btn-ghost btn-sm shrink-0" style="margin-bottom:0">X</button>
+      </div>
       <div id="modal-platforms" class="flex flex-wrap gap-1.5"></div>
-      <p id="modal-end-date" class="text-xs text-gray-400"></p>
+      <p id="modal-end-date" class="text-mute"></p>
 
       <div id="modal-description-wrap" class="hidden">
-        <h3 class="text-sm font-semibold text-gray-300 mb-1">{{ t('modal_description') }}</h3>
-        <p id="modal-description" class="text-sm text-gray-400 leading-relaxed whitespace-pre-wrap"></p>
+        <h3 class="text-accent mb-2">{{ t('modal_description') }}</h3>
+        <p id="modal-description" class="text-ink leading-relaxed whitespace-pre-wrap"></p>
       </div>
 
       <div id="modal-instructions-wrap" class="hidden">
-        <h3 class="text-sm font-semibold text-gray-300 mb-1">{{ t('modal_instructions') }}</h3>
-        <p id="modal-instructions" class="text-sm text-gray-400 leading-relaxed whitespace-pre-wrap"></p>
+        <h3 class="text-accent mb-2">{{ t('modal_instructions') }}</h3>
+        <p id="modal-instructions" class="text-ink leading-relaxed whitespace-pre-wrap"></p>
       </div>
 
-      <div class="flex flex-col gap-2 pt-2">
+      <div class="flex flex-col gap-3 pt-2">
         <a id="modal-claim-link" href="#" target="_blank" rel="noopener noreferrer"
            onclick="markClaimed(currentModalId)"
-           class="block text-center bg-emerald-600 hover:bg-emerald-500
-                  text-white font-medium px-4 py-2.5 rounded-lg transition-colors hidden">
-          {{ t('card_claim') }} →
+           class="btn hidden">
+          {{ t('card_claim') }} &#9654;
         </a>
-        <button id="modal-claim-btn"
+        <button id="modal-claim-btn" type="button"
                 onclick="toggleClaim(currentModalId)"
-                class="w-full text-center text-sm px-4 py-2 rounded-lg border transition-colors
-                       border-gray-600 text-gray-400 hover:border-emerald-500 hover:text-emerald-400">
+                class="btn btn-ghost">
           {{ t('card_mark_claimed') }}
         </button>
       </div>
@@ -246,24 +195,6 @@
 
   const CLAIMED_KEY  = 'free_games_claimed';
   const FILTER_KEY   = 'free_games_filters';
-
-  const platformColorMap = {
-    "Steam":            "bg-blue-900/60 text-blue-300 border-blue-700",
-    "Epic Games Store": "bg-slate-700/60 text-slate-200 border-slate-500",
-    "GOG":              "bg-purple-900/60 text-purple-300 border-purple-700",
-    "Ubisoft Connect":  "bg-sky-900/60 text-sky-300 border-sky-700",
-    "PC":               "bg-zinc-700/60 text-zinc-300 border-zinc-500",
-    "itch.io":          "bg-red-900/60 text-red-300 border-red-700",
-    "IndieGala":        "bg-orange-900/60 text-orange-300 border-orange-700",
-    "PS5":              "bg-blue-800/60 text-blue-200 border-blue-600",
-    "PS4":              "bg-blue-800/60 text-blue-200 border-blue-600",
-    "Xbox Series X/S":  "bg-green-900/60 text-green-300 border-green-700",
-    "Xbox One":         "bg-green-900/60 text-green-300 border-green-700",
-    "Nintendo Switch":  "bg-red-800/60 text-red-200 border-red-600",
-    "Android":          "bg-lime-900/60 text-lime-300 border-lime-700",
-    "iOS":              "bg-gray-600/60 text-gray-200 border-gray-500",
-    "VR":               "bg-violet-900/60 text-violet-300 border-violet-700",
-  };
 
   // claimed IDs cached in memory; localStorage is source of truth on load
   let claimedIds = (function() {
@@ -295,28 +226,13 @@
   function applyClaimedState() {
     document.querySelectorAll('.game-card').forEach(card => {
       const cl = claimedIds.has(String(card.dataset.id));
-      card.classList.toggle('opacity-60', cl);
-      card.classList.toggle('border-gray-600', cl);
-      card.classList.toggle('border-gray-700', !cl);
-      card.classList.toggle('hover:border-emerald-500', !cl);
+      card.classList.toggle('is-claimed', cl);
 
       const badge = card.querySelector('.free-badge');
-      if (badge) {
-        badge.textContent = cl ? TEXT_CLAIMED : TEXT_FREE;
-        badge.classList.toggle('bg-emerald-500', !cl);
-        badge.classList.toggle('bg-gray-500', cl);
-      }
+      if (badge) badge.textContent = cl ? TEXT_CLAIMED : TEXT_FREE;
 
       const btn = card.querySelector('.claim-toggle-btn');
-      if (btn) {
-        btn.textContent = cl ? TEXT_UNMARK : TEXT_MARK;
-        btn.classList.toggle('border-gray-500', cl);
-        btn.classList.toggle('hover:border-red-500', cl);
-        btn.classList.toggle('hover:text-red-400', cl);
-        btn.classList.toggle('border-gray-600', !cl);
-        btn.classList.toggle('hover:border-emerald-500', !cl);
-        btn.classList.toggle('hover:text-emerald-400', !cl);
-      }
+      if (btn) btn.textContent = cl ? TEXT_UNMARK : TEXT_MARK;
     });
   }
 
@@ -432,16 +348,10 @@
     const claimed = claimedIds.has(String(currentModalId));
     const badge = document.getElementById('modal-free-badge');
     badge.textContent = claimed ? TEXT_CLAIMED : TEXT_FREE;
-    badge.classList.toggle('bg-emerald-500', !claimed);
-    badge.classList.toggle('bg-gray-500', claimed);
+    badge.classList.toggle('is-claimed', claimed);
 
     const btn = document.getElementById('modal-claim-btn');
     btn.textContent = claimed ? TEXT_UNMARK : TEXT_MARK;
-    btn.className = `w-full text-center text-sm px-4 py-2 rounded-lg border transition-colors ${
-      claimed
-        ? 'border-gray-500 text-gray-400 hover:border-red-500 hover:text-red-400'
-        : 'border-gray-600 text-gray-400 hover:border-emerald-500 hover:text-emerald-400'
-    }`;
   }
 
   function openModal(card) {
@@ -460,13 +370,13 @@
       worthEl.textContent = g.worth; worthEl.classList.remove('hidden');
     } else { worthEl.classList.add('hidden'); }
 
-    document.getElementById('modal-title').textContent = g.title;
+    document.getElementById('game-modal-title').textContent = g.title;
 
     const platEl = document.getElementById('modal-platforms');
     platEl.innerHTML = '';
     g.platforms.split(', ').filter(Boolean).forEach(p => {
       const span = document.createElement('span');
-      span.className = `text-xs px-2 py-0.5 rounded border ${platformColorMap[p.trim()] || 'bg-gray-700/60 text-gray-300 border-gray-600'}`;
+      span.className = 'chip';
       span.textContent = p.trim();
       platEl.appendChild(span);
     });

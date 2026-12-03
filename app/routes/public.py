@@ -7,6 +7,7 @@ from sqlmodel import Session
 
 from ..database import get_session
 from ..i18n import get_lang, t
+from ..services.card_meta import card_meta
 from ..services.giveaway_service import STORE_GROUPS, SYSTEM_GROUPS, get_active_giveaways
 
 router = APIRouter()
@@ -20,9 +21,11 @@ async def index(
     session: Session = Depends(get_session),
 ):
     current_lang = lang if lang in ("de", "en") else get_lang(request)
+    giveaways = get_active_giveaways(session)
     ctx = {
         "request": request,
-        "giveaways": get_active_giveaways(session),
+        "giveaways": giveaways,
+        "meta": {g.id: card_meta(g, current_lang) for g in giveaways},
         "system_groups": sorted(SYSTEM_GROUPS.keys(), key=str.casefold),
         "store_groups": sorted(STORE_GROUPS.keys(), key=str.casefold),
         "system_groups_json": json.dumps(SYSTEM_GROUPS),

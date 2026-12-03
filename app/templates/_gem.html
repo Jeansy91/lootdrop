@@ -1,0 +1,7 @@
+{#- Pixel gem (12x9). Colours come from --gl/--gm/--gd/--gw so it follows the theme. -#}
+{% macro gem(cls='') -%}
+{%- set rows = ["...hhhhhh...","..hwwhmmmD..",".hwwmmmmmmD.","hhmmmmmmmmDD",".mmmmmmmmmD.","..mmmmmmmD..","...mmmmmD...","....mmmD....",".....mD....."] -%}
+<svg class="gem {{ cls }}" viewBox="0 0 12 9" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+{%- for row in rows %}{% set y = loop.index0 %}{% for ch in row %}{% if ch != '.' %}<rect class="gx-{{ ch }}" x="{{ loop.index0 }}" y="{{ y }}" width="1" height="1"/>{% endif %}{% endfor %}{% endfor -%}
+</svg>
+{%- endmacro %}

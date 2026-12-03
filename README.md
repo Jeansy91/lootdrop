@@ -15,7 +15,7 @@ Lootdrop collects free game giveaways from the [GamerPower API](https://www.game
 
 | Giveaway overview | Giveaway details |
 |---|---|
-| ![Giveaway overview with platform and store filters](docs/screenshots/home.png) | ![Details of a giveaway with description and instructions](docs/screenshots/giveaway-details.png) |
+| ![Giveaway overview with rarity-tagged cards, time-left bars and platform and store filters](docs/screenshots/home.png) | ![Giveaway details dialog with description and instructions](docs/screenshots/giveaway-details.png) |
 | **Subscribe** | **Admin dashboard** |
 | ![Subscribe form with language and platform selection](docs/screenshots/subscribe.png) | ![Admin dashboard with stats, sync and email controls](docs/screenshots/admin-dashboard.png) |
 
@@ -26,7 +26,13 @@ Lootdrop collects free game giveaways from the [GamerPower API](https://www.game
 
 </details>
 
-The screenshots show demo data. The interface is available in English and German (DE/EN toggle).
+The screenshots show demo data in the default Pixel Dark theme. The interface is available in English and German (DE/EN toggle).
+
+### Themes
+
+Lootdrop ships three pixel-art themes: Pixel Dark (default), Game Boy and Paper. Switch between them with the theme buttons in the navbar; your choice is remembered in the browser.
+
+![The home page in the Pixel Dark, Game Boy and Paper themes](docs/screenshots/themes.png)
 
 ## Stack
 

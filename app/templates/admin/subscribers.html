@@ -3,59 +3,54 @@
 
 <div class="flex items-center justify-between mb-8">
   <div>
-    <h1 class="text-2xl font-bold text-white">{{ t('admin_subscribers_title') }}</h1>
-    <p class="text-gray-500 text-sm mt-1">{{ subscribers|length }} {{ t('total') }}</p>
+    <h1 class="text-2xl font-bold text-ink">{{ t('admin_subscribers_title') }}</h1>
+    <p class="text-mute text-sm mt-1">{{ subscribers|length }} {{ t('total') }}</p>
   </div>
 </div>
 
 {% if message %}
-<div class="mb-6 px-4 py-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm">
+<div class="mb-6 px-4 py-3 bg-accent/10 border border-accent text-accent text-sm">
   {{ message }}
 </div>
 {% endif %}
 
 <!-- Add form -->
-<div class="bg-gray-900 rounded-2xl border border-white/5 p-6 mb-6">
-  <h2 class="text-sm font-semibold text-white mb-4">{{ t('add_subscriber') }}</h2>
+<div class="bg-panel border border-line p-6 mb-6">
+  <h2 class="text-sm font-semibold text-ink mb-4">{{ t('add_subscriber') }}</h2>
   <form method="post" action="/admin/subscribers/add">
     <div class="flex flex-wrap gap-3 items-end mb-4">
       <div class="flex-1 min-w-56">
-        <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">{{ t('admin_sub_email') }}</label>
+        <label class="block text-xs text-mute uppercase tracking-wider mb-2">{{ t('admin_sub_email') }}</label>
         <input type="email" name="email" placeholder="email@example.com" required
-               class="w-full bg-gray-800 border border-white/10 rounded-lg px-3 py-2 text-white text-sm
-                      placeholder-gray-600 focus:border-emerald-500 focus:outline-none transition-colors">
+               class="w-full bg-inset border border-line px-3 py-2 text-ink text-sm placeholder-mute focus:border-accent focus:outline-none transition-colors">
       </div>
       <div>
-        <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">{{ t('admin_sub_lang') }}</label>
+        <label class="block text-xs text-mute uppercase tracking-wider mb-2">{{ t('admin_sub_lang') }}</label>
         <div class="relative" id="dd-lang">
           <input type="hidden" name="language" id="lang-value" value="de">
           <button type="button" onclick="toggleLangDd()"
-                  class="flex items-center justify-between gap-6 bg-gray-800 border border-white/10
-                         rounded-lg px-3 py-2 text-sm text-white hover:border-emerald-500/50 transition-colors">
+                  class="flex items-center justify-between gap-6 bg-inset border border-line px-3 py-2 text-sm text-ink hover:border-accent transition-colors">
             <span id="lang-label">Deutsch</span>
-            <svg id="lang-chevron" class="w-3.5 h-3.5 text-gray-500 transition-transform duration-150 shrink-0"
+            <svg id="lang-chevron" class="w-3.5 h-3.5 text-mute transition-transform duration-150 shrink-0"
                  fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
             </svg>
           </button>
           <div id="dd-lang-panel"
-               class="hidden absolute left-0 top-full mt-1.5 z-50 bg-gray-900 border border-white/10
-                      rounded-xl shadow-2xl overflow-hidden min-w-[140px]">
+               class="hidden absolute left-0 top-full mt-1.5 z-50 bg-panel border border-line shadow-2xl overflow-hidden min-w-[140px]">
             <div class="p-1.5">
               <button type="button" onclick="selectLang('de', 'Deutsch')"
-                      class="lang-item w-full flex items-center justify-between px-3 py-2 rounded-lg
-                             hover:bg-white/5 transition-colors text-sm" data-value="de">
+                      class="lang-item w-full flex items-center justify-between px-3 py-2 hover:bg-hover transition-colors text-sm" data-value="de">
                 <span>Deutsch</span>
-                <svg class="lang-check w-3.5 h-3.5 text-emerald-400 shrink-0"
+                <svg class="lang-check w-3.5 h-3.5 text-accent shrink-0"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                 </svg>
               </button>
               <button type="button" onclick="selectLang('en', 'English')"
-                      class="lang-item w-full flex items-center justify-between px-3 py-2 rounded-lg
-                             hover:bg-white/5 transition-colors text-sm" data-value="en">
+                      class="lang-item w-full flex items-center justify-between px-3 py-2 hover:bg-hover transition-colors text-sm" data-value="en">
                 <span>English</span>
-                <svg class="lang-check w-3.5 h-3.5 text-emerald-400 shrink-0 hidden"
+                <svg class="lang-check w-3.5 h-3.5 text-accent shrink-0 hidden"
                      fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                 </svg>
@@ -65,67 +60,66 @@
         </div>
       </div>
       <button type="submit"
-              class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm
-                     font-medium transition-colors">
+              class="btn btn-sm">
         {{ t('admin_sub_add') }}
       </button>
     </div>
     <div>
-      <label class="block text-xs text-gray-500 uppercase tracking-wider mb-2">{{ t('subscribe_platforms_label') }}</label>
+      <label class="block text-xs text-mute uppercase tracking-wider mb-2">{{ t('subscribe_platforms_label') }}</label>
       <div class="flex flex-wrap gap-x-1 gap-y-0.5 mt-1">
         {% for group in platform_groups %}
-        <label class="flex items-center gap-2 cursor-pointer group px-2 py-1 rounded-lg hover:bg-white/5 transition-colors">
+        <label class="flex items-center gap-2 cursor-pointer group px-2 py-1 hover:bg-hover transition-colors">
           <input type="checkbox" name="platforms" value="{{ group }}" checked>
-          <span class="text-xs text-gray-400 group-hover:text-white transition-colors">{{ group }}</span>
+          <span class="text-xs text-mute group-hover:text-ink transition-colors">{{ group }}</span>
         </label>
         {% endfor %}
       </div>
-      <p class="text-xs text-gray-600 mt-2">{{ t('subscribe_platforms_hint') }}</p>
+      <p class="text-xs text-mute mt-2">{{ t('subscribe_platforms_hint') }}</p>
     </div>
   </form>
 </div>
 
 <!-- Table -->
-<div class="bg-gray-900 rounded-2xl border border-white/5 overflow-hidden">
+<div class="bg-panel border border-line overflow-hidden">
   <table class="w-full text-sm">
     <thead>
-      <tr class="border-b border-white/5">
-        <th class="px-5 py-3.5 text-left text-xs text-gray-500 uppercase tracking-wider font-medium">{{ t('admin_sub_email') }}</th>
-        <th class="px-5 py-3.5 text-left text-xs text-gray-500 uppercase tracking-wider font-medium">{{ t('admin_sub_lang') }}</th>
-        <th class="px-5 py-3.5 text-left text-xs text-gray-500 uppercase tracking-wider font-medium">{{ t('admin_platforms') }}</th>
-        <th class="px-5 py-3.5 text-left text-xs text-gray-500 uppercase tracking-wider font-medium">{{ t('admin_sub_joined') }}</th>
+      <tr class="border-b border-line">
+        <th class="px-5 py-3.5 text-left text-xs text-mute uppercase tracking-wider font-medium">{{ t('admin_sub_email') }}</th>
+        <th class="px-5 py-3.5 text-left text-xs text-mute uppercase tracking-wider font-medium">{{ t('admin_sub_lang') }}</th>
+        <th class="px-5 py-3.5 text-left text-xs text-mute uppercase tracking-wider font-medium">{{ t('admin_platforms') }}</th>
+        <th class="px-5 py-3.5 text-left text-xs text-mute uppercase tracking-wider font-medium">{{ t('admin_sub_joined') }}</th>
         <th class="px-5 py-3.5"></th>
       </tr>
     </thead>
-    <tbody class="divide-y divide-white/5">
+    <tbody class="divide-y divide-line">
       {% for sub in subscribers %}
-      <tr class="hover:bg-white/[0.02] transition-colors">
-        <td class="px-5 py-3.5 text-white font-medium">{{ sub.email }}</td>
-        <td class="px-5 py-3.5 text-gray-400 uppercase text-xs font-semibold">{{ sub.language }}</td>
+      <tr class="hover:bg-hover transition-colors">
+        <td class="px-5 py-3.5 text-ink font-medium">{{ sub.email }}</td>
+        <td class="px-5 py-3.5 text-mute uppercase text-xs font-semibold">{{ sub.language }}</td>
         <td class="px-5 py-3.5">
           {% if sub.subscriber_platforms %}
             <div class="flex flex-wrap gap-1">
               {% for p in sub.subscriber_platforms.split(',') %}
-              <span class="text-xs px-2 py-0.5 rounded-md bg-gray-800 text-gray-400 border border-white/5">{{ p.strip() }}</span>
+              <span class="text-xs px-2 py-0.5 bg-inset text-mute border border-line">{{ p.strip() }}</span>
               {% endfor %}
             </div>
           {% else %}
-            <span class="text-xs text-gray-600">{{ t('filter_all') }}</span>
+            <span class="text-xs text-mute">{{ t('filter_all') }}</span>
           {% endif %}
         </td>
-        <td class="px-5 py-3.5 text-gray-500 text-xs">{{ sub.created_at.strftime('%d.%m.%Y') }}</td>
+        <td class="px-5 py-3.5 text-mute text-xs">{{ sub.created_at.strftime('%d.%m.%Y') }}</td>
         <td class="px-5 py-3.5 text-right">
           <form id="del-sub-{{ sub.id }}" method="post" action="/admin/subscribers/{{ sub.id }}/delete"></form>
           <button type="button"
-                  onclick="showModal('{{ t('admin_sub_delete_title') }}', '{{ t('admin_sub_delete_text')|replace('{name}', sub.email) }}', '{{ t('admin_sub_delete') }}', 'bg-red-600 hover:bg-red-500 text-white', () => document.getElementById('del-sub-{{ sub.id }}').submit())"
-                  class="text-xs text-red-500/70 hover:text-red-400 transition-colors">
+                  onclick="showModal('{{ t('admin_sub_delete_title') }}', '{{ t('admin_sub_delete_text')|replace('{name}', sub.email) }}', '{{ t('admin_sub_delete') }}', 'btn-danger', () => document.getElementById('del-sub-{{ sub.id }}').submit())"
+                  class="text-xs text-danger hover:text-danger transition-colors">
             {{ t('admin_sub_delete') }}
           </button>
         </td>
       </tr>
       {% else %}
       <tr>
-        <td colspan="5" class="px-5 py-16 text-center text-gray-600 text-sm">
+        <td colspan="5" class="px-5 py-16 text-center text-mute text-sm">
           {{ t('admin_sub_empty') }}
         </td>
       </tr>

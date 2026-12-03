@@ -8,13 +8,27 @@ from typing import List
 from jinja2 import Environment, FileSystemLoader
 
 from ..config import settings
+from ..i18n import t
 from ..models import Giveaway, Subscriber
+from .card_meta import rarity_for
 from .giveaway_service import PLATFORM_GROUPS
 
 log = logging.getLogger(__name__)
 
 _template_dir = Path(__file__).parent.parent / "templates"
 _jinja = Environment(loader=FileSystemLoader(str(_template_dir)), autoescape=True)
+
+# Pixel Dark rarity colours (mirrors theme.css dark theme)
+_RARITY_COLORS = {"legendary": "#ffc83d", "rare": "#4aa8ff", "common": "#b9c0cc"}
+
+
+def rarity_tag(game: Giveaway, lang: str = "en") -> dict:
+    """Rarity key, colour and localized label for a giveaway (same thresholds as the web UI)."""
+    key = rarity_for(game.worth)
+    return {"key": key, "color": _RARITY_COLORS[key], "label": t(lang, f"rarity_{key}")}
+
+
+_jinja.globals["rarity_tag"] = rarity_tag
 
 _SUBJECTS = {
     "de": "Lootdrop – Neue kostenlose Spiele heute",
