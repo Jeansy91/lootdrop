@@ -1,5 +1,6 @@
 import logging
 import smtplib
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from pathlib import Path
@@ -20,12 +21,17 @@ _jinja = Environment(loader=FileSystemLoader(str(_template_dir)), autoescape=Tru
 
 # Pixel Dark rarity colours (mirrors theme.css dark theme)
 _RARITY_COLORS = {"legendary": "#ffc83d", "rare": "#4aa8ff", "common": "#b9c0cc"}
+# Dark text on the filled rarity badge (high contrast)
+_RARITY_TEXT = "#0f1220"
+
+_GEM_PATH = Path(__file__).parent.parent / "static" / "email-gem.png"
+GEM_CID = "lootdrop-gem"
 
 
 def rarity_tag(game: Giveaway, lang: str = "en") -> dict:
     """Rarity key, colour and localized label for a giveaway (same thresholds as the web UI)."""
     key = rarity_for(game.worth)
-    return {"key": key, "color": _RARITY_COLORS[key], "label": t(lang, f"rarity_{key}")}
+    return {"key": key, "color": _RARITY_COLORS[key], "text": _RARITY_TEXT, "label": t(lang, f"rarity_{key}")}
 
 
 _jinja.globals["rarity_tag"] = rarity_tag
@@ -46,12 +52,29 @@ def _render(giveaways: List[Giveaway], subscriber: Subscriber, base_url: str) ->
     )
 
 
-def _send(to: str, subject: str, html_body: str) -> None:
-    msg = MIMEMultipart("alternative")
+def _build_message(to: str, subject: str, html_body: str) -> MIMEMultipart:
+    """multipart/related: [multipart/alternative(html)] + inline CID gem logo."""
+    msg = MIMEMultipart("related")
     msg["Subject"] = subject
     msg["From"] = f"{settings.smtp_from_name} <{settings.smtp_from_email}>"
     msg["To"] = to
-    msg.attach(MIMEText(html_body, "html", "utf-8"))
+
+    alt = MIMEMultipart("alternative")
+    alt.attach(MIMEText(html_body, "html", "utf-8"))
+    msg.attach(alt)
+
+    try:
+        img = MIMEImage(_GEM_PATH.read_bytes(), _subtype="png")
+        img.add_header("Content-ID", f"<{GEM_CID}>")
+        img.add_header("Content-Disposition", "inline", filename="lootdrop-gem.png")
+        msg.attach(img)
+    except OSError as exc:
+        log.warning("Could not attach email logo: %s", exc)
+    return msg
+
+
+def _send(to: str, subject: str, html_body: str) -> None:
+    msg = _build_message(to, subject, html_body)
 
     with smtplib.SMTP(settings.smtp_host, settings.smtp_port) as smtp:
         if settings.smtp_use_tls:
