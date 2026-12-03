@@ -19,7 +19,7 @@ tailwind.config = {
         legendary: v('legendary'), rare: v('rare'), common: v('common'),
       },
       fontFamily: {
-        sans: ['"Pixelify Sans"', 'ui-monospace', 'system-ui', 'sans-serif'],
+        sans: ['"VT323"', '"Pixelify Sans"', 'ui-monospace', 'system-ui', 'sans-serif'],
         pixel: ['"Press Start 2P"', 'ui-monospace', 'monospace'],
       },
     },
