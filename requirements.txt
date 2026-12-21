@@ -1,10 +1,10 @@
-fastapi==0.167.0
-uvicorn[standard]==0.56.0
+fastapi==0.168.3
+uvicorn[standard]==0.58.0
 httpx==0.29.0
-sqlmodel==0.0.50
+sqlmodel==0.0.51
 apscheduler==3.11.3
 jinja2==3.1.6
-python-multipart==0.0.34
+python-multipart==0.0.36
 itsdangerous==2.2.0
 python-dotenv==1.2.4
 pydantic-settings==2.16.4
