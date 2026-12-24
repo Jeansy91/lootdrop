@@ -108,6 +108,18 @@ T: Dict[str, Dict[str, str]] = {
         "prefs_unsubscribed_text": "Du erhältst keine E-Mails mehr von Lootdrop.",
         "prefs_invalid_title": "Ungültiger Link",
         "prefs_invalid_text": "Dieser Link ist ungültig oder abgelaufen.",
+        # Daily digest e-mail (templates/email/daily.html). email_footer_after follows
+        # the "Lootdrop" link directly, so any separating space belongs to the text.
+        "email_title": "Lootdrop – Neue kostenlose Spiele",
+        "email_headline_one": "1 neues kostenloses Spiel heute!",
+        "email_headline_many": "{n} neue kostenlose Spiele heute!",
+        "email_free": "Kostenlos",
+        "email_available_until": "Verfügbar bis:",
+        "email_claim": "Jetzt kostenlos holen →",
+        "email_footer_before": "Du erhältst diese E-Mail, weil du dich bei",
+        "email_footer_after": " für Benachrichtigungen angemeldet hast.",
+        "email_manage": "E-Mail verwalten",
+        "email_data_by": "Daten von",
     },
     "en": {
         "site_title": "Lootdrop",
@@ -215,6 +227,18 @@ T: Dict[str, Dict[str, str]] = {
         "prefs_unsubscribed_text": "You won't receive any more emails from Lootdrop.",
         "prefs_invalid_title": "Invalid link",
         "prefs_invalid_text": "This link is invalid or expired.",
+        # Daily digest e-mail (templates/email/daily.html). email_footer_after follows
+        # the "Lootdrop" link directly, so any separating space belongs to the text.
+        "email_title": "Lootdrop – New free games",
+        "email_headline_one": "1 new free game available today!",
+        "email_headline_many": "{n} new free games available today!",
+        "email_free": "Free",
+        "email_available_until": "Available until:",
+        "email_claim": "Claim for free →",
+        "email_footer_before": "You received this email because you subscribed to notifications at",
+        "email_footer_after": ".",
+        "email_manage": "Manage emails",
+        "email_data_by": "Data by",
     },
 }
 

@@ -44,8 +44,10 @@ _SUBJECTS = {
 
 def _render(giveaways: List[Giveaway], subscriber: Subscriber, base_url: str) -> str:
     lang = normalize_lang(subscriber.language)
-    template = _jinja.get_template(f"email/daily_{lang}.html")
+    template = _jinja.get_template("email/daily.html")
     return template.render(
+        lang=lang,
+        t=lambda key: t(lang, key),
         giveaways=giveaways,
         base_url=base_url.rstrip('/'),
         unsubscribe_url=f"{base_url.rstrip('/')}/unsubscribe?token={subscriber.token}",
