@@ -122,7 +122,7 @@ async def refresh_giveaways(request: Request, session: Session = Depends(get_ses
 
 @protected.post("/send-email")
 async def send_email_now(request: Request, session: Session = Depends(get_session)):
-    send_pending_digest(session, str(request.base_url).rstrip("/"))
+    await send_pending_digest(session, str(request.base_url).rstrip("/"))
     lang = get_lang(request)
     request.session["message"] = t(lang, "admin_trigger_success")
     return RedirectResponse(url="/admin/dashboard", status_code=303)
