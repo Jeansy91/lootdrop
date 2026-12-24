@@ -9,6 +9,7 @@ from .config import settings
 from .database import create_db_and_tables, migrate
 from .scheduler import scheduler, start_scheduler
 from .routes import admin, public, subscribe
+from .routes.admin import AdminLoginRequired, admin_login_required_handler
 
 logging.basicConfig(level=logging.INFO)
 
@@ -30,6 +31,8 @@ app.add_middleware(
     secret_key=settings.secret_key,
     max_age=60 * 60 * 8,  # 8 Stunden
 )
+
+app.add_exception_handler(AdminLoginRequired, admin_login_required_handler)
 
 app.include_router(public.router)
 app.include_router(subscribe.router)

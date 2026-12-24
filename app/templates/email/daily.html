@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lootdrop – New free games</title>
+  <title>{{ t('email_title') }}</title>
 </head>
 <body style="margin:0;padding:0;background-color:#0f1220;color:#eef1ff;font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0f1220;">
@@ -15,15 +15,15 @@
     <div style="font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:26px;font-weight:bold;color:#2fe39a;letter-spacing:1px;text-transform:uppercase;margin:0 0 8px;">Lootdrop</div>
     <div style="font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:15px;font-weight:bold;color:#c3cae6;margin:0;">
       {% if giveaways|length == 1 %}
-        1 new free game available today!
+        {{ t('email_headline_one') }}
       {% else %}
-        {{ giveaways|length }} new free games available today!
+        {{ t('email_headline_many')|replace('{n}', giveaways|length|string) }}
       {% endif %}
     </div>
   </td></tr>
 
   {% for game in giveaways %}
-  {% set r = rarity_tag(game, 'en') %}
+  {% set r = rarity_tag(game, lang) %}
   <tr><td style="padding:0 0 20px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#181d33;border:2px solid #4a5380;border-bottom:4px solid #070914;">
       {% if game.thumbnail %}
@@ -33,7 +33,7 @@
       {% endif %}
       <tr><td style="padding:16px 18px 18px;">
         <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px;"><tr>
-          <td style="background-color:#2fe39a;color:#0f1220;font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;">Free</td>
+          <td style="background-color:#2fe39a;color:#0f1220;font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;">{{ t('email_free') }}</td>
           <td style="width:6px;font-size:0;line-height:0;">&nbsp;</td>
           <td style="background-color:{{ r.color }};border:2px solid {{ r.color }};color:{{ r.text }};font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:1px 8px;">{{ r.label }}</td>
           {% if game.worth and game.worth not in ('N/A', '$0.00', '') %}
@@ -50,10 +50,10 @@
         </div>
         {% endif %}
         {% if game.end_date and game.end_date != 'N/A' %}
-        <div style="font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:13px;font-weight:bold;color:#c3cae6;margin:0 0 14px;">Available until: {{ game.end_date }}</div>
+        <div style="font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:13px;font-weight:bold;color:#c3cae6;margin:0 0 14px;">{{ t('email_available_until') }} {{ game.end_date }}</div>
         {% endif %}
         {% if game.open_giveaway_url %}
-        <a href="{{ game.open_giveaway_url }}" style="display:inline-block;background-color:#2fe39a;color:#0f1220;text-decoration:none;padding:11px 22px;border-bottom:4px solid #12875c;font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">Claim for free →</a>
+        <a href="{{ game.open_giveaway_url }}" style="display:inline-block;background-color:#2fe39a;color:#0f1220;text-decoration:none;padding:11px 22px;border-bottom:4px solid #12875c;font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:14px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;">{{ t('email_claim') }}</a>
         {% endif %}
       </td></tr>
     </table>
@@ -62,13 +62,13 @@
 
   <tr><td align="center" style="padding:12px 0 0;font-family:'Courier New',Courier,'Roboto Mono','Droid Sans Mono',monospace;font-size:13px;font-weight:bold;color:#c3cae6;line-height:1.7;">
     <p style="margin:0 0 10px;">
-      You received this email because you subscribed to notifications at
-      <a href="{{ base_url }}" style="color:#2fe39a;text-decoration:none;">Lootdrop</a>.
+      {{ t('email_footer_before') }}
+      <a href="{{ base_url }}" style="color:#2fe39a;text-decoration:none;">Lootdrop</a>{{ t('email_footer_after') }}
     </p>
     <p style="margin:0;">
-      <a href="{{ unsubscribe_url }}" style="color:#2fe39a;text-decoration:none;">Manage emails</a>
+      <a href="{{ unsubscribe_url }}" style="color:#2fe39a;text-decoration:none;">{{ t('email_manage') }}</a>
       &nbsp;&middot;&nbsp;
-      Data by <a href="https://www.gamerpower.com" style="color:#2fe39a;text-decoration:none;">GamerPower</a>
+      {{ t('email_data_by') }} <a href="https://www.gamerpower.com" style="color:#2fe39a;text-decoration:none;">GamerPower</a>
     </p>
   </td></tr>
 

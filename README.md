@@ -182,17 +182,21 @@ app/
   models.py             # SQLModel database models
   scheduler.py          # Sync and email jobs (APScheduler)
   i18n.py               # Translation strings (de/en)
+  templating.py         # Shared Jinja2 templates and base context
   routes/
     public.py           # Home page with giveaway list
     subscribe.py        # Subscribe, preferences, unsubscribe
     admin.py            # Admin panel
   services/
     gamerpower.py       # GamerPower API client
-    giveaway_service.py # Sync, platform mapping, sent status
-    email_service.py    # Daily digest via SMTP
+    giveaway_service.py # Title cleaning, sync, giveaway queries
+    platforms.py        # Platform groups, name mapping, subscriber filter
+    subscriber_service.py # Subscriber creation, lookup, preferences
+    digest_service.py   # Send pending giveaways (scheduler and admin)
+    email_service.py    # Daily digest rendering and SMTP delivery
     settings_service.py # Settings stored in the database
   templates/            # Jinja2 templates (public, admin/, email/)
-  static/               # Static files
+  static/               # Static files (theme, index.js)
 tests/                  # Unit tests
 Dockerfile
 .env.example

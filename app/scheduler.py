@@ -2,12 +2,11 @@ import logging
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
 from apscheduler.triggers.interval import IntervalTrigger
-from sqlmodel import Session, select
+from sqlmodel import Session
 
 from .database import engine
-from .models import Subscriber
-from .services.giveaway_service import sync_giveaways, get_unsent_giveaways, mark_as_sent
-from .services.email_service import send_daily_emails
+from .services.digest_service import send_pending_digest
+from .services.giveaway_service import sync_giveaways
 from .services.settings_service import get_sync_interval, get_email_time
 from .config import settings as env_settings
 
@@ -25,15 +24,10 @@ async def sync_job() -> None:
 async def email_job() -> None:
     log.info("Scheduler: starting email job")
     with Session(engine) as session:
-        unsent = get_unsent_giveaways(session)
+        unsent, subscribers = send_pending_digest(session, env_settings.base_url)
         if not unsent:
             log.info("Scheduler: no new giveaways, skipping email")
             return
-        subscribers = session.exec(
-            select(Subscriber).where(Subscriber.is_active == True)
-        ).all()
-        send_daily_emails(unsent, list(subscribers), env_settings.base_url)
-        mark_as_sent(session, unsent)
         log.info(
             "Scheduler: sent %d giveaway(s) to %d subscriber(s)",
             len(unsent), len(subscribers),
