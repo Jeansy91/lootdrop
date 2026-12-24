@@ -12,12 +12,12 @@ from ..models import Giveaway, Subscriber
 from ..scheduler import reschedule_email, reschedule_sync
 from ..services.email_service import send_daily_emails
 from ..services.giveaway_service import (
-    PLATFORM_GROUPS,
     get_active_giveaways,
     get_unsent_giveaways,
     mark_as_sent,
     sync_giveaways,
 )
+from ..services.platforms import PLATFORM_GROUPS
 from ..services.settings_service import (
     EMAIL_HOUR_KEY,
     EMAIL_MINUTE_KEY,

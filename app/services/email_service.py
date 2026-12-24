@@ -12,7 +12,7 @@ from ..config import settings
 from ..i18n import t
 from ..models import Giveaway, Subscriber
 from .card_meta import rarity_for
-from .giveaway_service import PLATFORM_GROUPS
+from .platforms import filter_for_subscriber
 
 log = logging.getLogger(__name__)
 
@@ -84,25 +84,6 @@ def _send(to: str, subject: str, html_body: str) -> None:
         smtp.sendmail(settings.smtp_from_email, to, msg.as_string())
 
 
-def _filter_for_subscriber(
-    giveaways: List[Giveaway], subscriber: Subscriber
-) -> List[Giveaway]:
-    """Return only giveaways matching the subscriber's platform preferences.
-    Empty subscriber_platforms means all platforms."""
-    if not subscriber.subscriber_platforms:
-        return giveaways
-
-    selected_groups = [g.strip() for g in subscriber.subscriber_platforms.split(",") if g.strip()]
-    allowed: set[str] = set()
-    for group in selected_groups:
-        allowed.update(PLATFORM_GROUPS.get(group, []))
-
-    return [
-        g for g in giveaways
-        if allowed & {p.strip() for p in g.platforms.split(",") if p.strip()}
-    ]
-
-
 def send_daily_emails(
     giveaways: List[Giveaway],
     subscribers: List[Subscriber],
@@ -113,7 +94,7 @@ def send_daily_emails(
 
     sent = 0
     for subscriber in subscribers:
-        filtered = _filter_for_subscriber(giveaways, subscriber)
+        filtered = filter_for_subscriber(giveaways, subscriber)
         if not filtered:
             continue
         lang = subscriber.language if subscriber.language in ("de", "en") else "de"

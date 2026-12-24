@@ -6,7 +6,7 @@ from types import SimpleNamespace
 _test_data = tempfile.TemporaryDirectory()
 os.environ.setdefault("DATABASE_PATH", os.path.join(_test_data.name, "lootdrop.db"))
 
-from app.services.email_service import _filter_for_subscriber
+from app.services.platforms import filter_for_subscriber
 
 
 def _game(gid, platforms):
@@ -24,7 +24,7 @@ class FilterForSubscriberTests(unittest.TestCase):
 
     def _ids(self, prefs):
         sub = SimpleNamespace(subscriber_platforms=prefs)
-        return [g.id for g in _filter_for_subscriber(self.games, sub)]
+        return [g.id for g in filter_for_subscriber(self.games, sub)]
 
     def test_empty_prefs_means_everything(self):
         self.assertEqual(self._ids(""), [1, 2, 3, 4])

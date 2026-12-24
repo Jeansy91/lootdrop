@@ -5,7 +5,8 @@ import unittest
 _test_data = tempfile.TemporaryDirectory()
 os.environ.setdefault("DATABASE_PATH", os.path.join(_test_data.name, "lootdrop.db"))
 
-from app.services.giveaway_service import clean_title, extract_platforms
+from app.services.giveaway_service import clean_title
+from app.services.platforms import extract_platforms
 
 
 class CleanTitleTests(unittest.TestCase):

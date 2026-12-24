@@ -8,7 +8,8 @@ from sqlmodel import Session
 from ..database import get_session
 from ..i18n import get_lang, t
 from ..services.card_meta import card_meta
-from ..services.giveaway_service import STORE_GROUPS, SYSTEM_GROUPS, get_active_giveaways
+from ..services.giveaway_service import get_active_giveaways
+from ..services.platforms import STORE_GROUPS, SYSTEM_GROUPS
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
