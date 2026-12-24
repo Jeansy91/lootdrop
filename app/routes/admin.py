@@ -9,22 +9,14 @@ from ..database import get_session
 from ..i18n import get_lang, t
 from ..models import Giveaway, Subscriber
 from ..scheduler import reschedule_email, reschedule_sync
-from ..services.email_service import send_daily_emails
-from ..services.giveaway_service import (
-    get_active_giveaways,
-    get_unsent_giveaways,
-    mark_as_sent,
-    sync_giveaways,
-)
 from ..services import subscriber_service
+from ..services.digest_service import send_pending_digest
+from ..services.giveaway_service import get_active_giveaways, sync_giveaways
 from ..services.platforms import SYSTEM_GROUPS
 from ..services.settings_service import (
-    EMAIL_HOUR_KEY,
-    EMAIL_MINUTE_KEY,
-    SYNC_INTERVAL_KEY,
     get_email_time,
     get_sync_interval,
-    set_setting,
+    save_schedule_settings,
 )
 from ..templating import render
 
@@ -108,14 +100,9 @@ async def save_settings(
     email_minute: int = Form(...),
     session: Session = Depends(get_session),
 ):
-
-    sync_interval = max(1, min(1440, sync_interval))
-    email_hour    = max(0, min(23, email_hour))
-    email_minute  = max(0, min(59, email_minute))
-
-    set_setting(session, SYNC_INTERVAL_KEY, str(sync_interval))
-    set_setting(session, EMAIL_HOUR_KEY,    str(email_hour))
-    set_setting(session, EMAIL_MINUTE_KEY,  str(email_minute))
+    sync_interval, email_hour, email_minute = save_schedule_settings(
+        session, sync_interval, email_hour, email_minute
+    )
 
     reschedule_sync(sync_interval)
     reschedule_email(email_hour, email_minute)
@@ -135,11 +122,7 @@ async def refresh_giveaways(request: Request, session: Session = Depends(get_ses
 
 @protected.post("/send-email")
 async def send_email_now(request: Request, session: Session = Depends(get_session)):
-    unsent = get_unsent_giveaways(session)
-    subscribers = list(session.exec(select(Subscriber)).all())
-    base_url = str(request.base_url).rstrip("/")
-    send_daily_emails(unsent, subscribers, base_url)
-    mark_as_sent(session, unsent)
+    send_pending_digest(session, str(request.base_url).rstrip("/"))
     lang = get_lang(request)
     request.session["message"] = t(lang, "admin_trigger_success")
     return RedirectResponse(url="/admin/dashboard", status_code=303)
