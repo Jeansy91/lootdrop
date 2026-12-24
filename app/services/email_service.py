@@ -9,7 +9,7 @@ from typing import List
 from jinja2 import Environment, FileSystemLoader
 
 from ..config import settings
-from ..i18n import t
+from ..i18n import normalize_lang, t
 from ..models import Giveaway, Subscriber
 from .card_meta import rarity_for
 from .platforms import filter_for_subscriber
@@ -43,7 +43,7 @@ _SUBJECTS = {
 
 
 def _render(giveaways: List[Giveaway], subscriber: Subscriber, base_url: str) -> str:
-    lang = subscriber.language if subscriber.language in ("de", "en") else "de"
+    lang = normalize_lang(subscriber.language)
     template = _jinja.get_template(f"email/daily_{lang}.html")
     return template.render(
         giveaways=giveaways,
@@ -97,7 +97,7 @@ def send_daily_emails(
         filtered = filter_for_subscriber(giveaways, subscriber)
         if not filtered:
             continue
-        lang = subscriber.language if subscriber.language in ("de", "en") else "de"
+        lang = normalize_lang(subscriber.language)
         try:
             html = _render(filtered, subscriber, base_url)
             _send(subscriber.email, _SUBJECTS[lang], html)

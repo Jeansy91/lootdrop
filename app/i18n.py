@@ -218,11 +218,23 @@ T: Dict[str, Dict[str, str]] = {
     },
 }
 
+SUPPORTED_LANGS = tuple(T)
+DEFAULT_LANG = "de"
+
+
+def is_supported_lang(lang: object) -> bool:
+    return lang in SUPPORTED_LANGS
+
+
+def normalize_lang(lang: object) -> str:
+    """Return `lang` if supported, otherwise the default language."""
+    return lang if is_supported_lang(lang) else DEFAULT_LANG
+
 
 def get_lang(request: Request) -> str:
     """Determine language from cookie, then Accept-Language header. Default: de."""
     lang = request.cookies.get("lang")
-    if lang in T:
+    if is_supported_lang(lang):
         return lang
     accept = request.headers.get("accept-language", "")
     if "en" in accept and "de" not in accept:

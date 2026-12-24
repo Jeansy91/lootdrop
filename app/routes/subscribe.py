@@ -3,29 +3,17 @@ from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
-from sqlmodel import Session, select
+from sqlmodel import Session
 
 from ..database import get_session
 from ..i18n import get_lang, t
-from ..models import Subscriber
+from ..services import subscriber_service
 from ..services.platforms import SYSTEM_GROUPS
 from ..templating import render
 
 router = APIRouter()
 
-_MAX_EMAIL_LEN = 254
 _ALL_GROUPS = sorted(SYSTEM_GROUPS.keys(), key=str.casefold)
-
-
-def _is_valid_email(value: str) -> bool:
-    """Linear-time email sanity check (no regex, so no ReDoS)."""
-    if len(value) > _MAX_EMAIL_LEN or any(c.isspace() for c in value):
-        return False
-    local, sep, domain = value.partition("@")
-    if not sep or not local or "@" in domain:
-        return False
-    host, dot, tld = domain.rpartition(".")
-    return bool(dot and host and tld)
 
 
 def _render(request: Request, name: str, **extra):
@@ -50,30 +38,22 @@ async def subscribe(
 ):
     lang = get_lang(request)
 
-    if not _is_valid_email(email):
+    if not subscriber_service.is_valid_email(email):
         return _render(
             request, "subscribe.html",
             message=t(lang, "subscribe_invalid"),
             error=True, selected_platforms=platforms or _ALL_GROUPS,
         )
 
-    if session.exec(select(Subscriber).where(Subscriber.email == email)).first():
+    if subscriber_service.get_by_email(session, email):
         return _render(
             request, "subscribe.html",
             message=t(lang, "subscribe_exists"),
             error=True, selected_platforms=platforms or _ALL_GROUPS,
         )
 
-    chosen_lang = language if language in ("de", "en") else "de"
     # Leere Auswahl = alle Plattformen
-    chosen_platforms = ",".join(g for g in platforms if g in _ALL_GROUPS)
-
-    session.add(Subscriber(
-        email=email,
-        language=chosen_lang,
-        subscriber_platforms=chosen_platforms,
-    ))
-    session.commit()
+    subscriber_service.create_subscriber(session, email, language, platforms)
 
     return _render(
         request, "subscribe.html",
@@ -96,9 +76,7 @@ async def preferences_page(
     if not token:
         return _render(request, "unsubscribe.html", subscriber=None, invalid=True, saved=False, unsubscribed=False)
 
-    subscriber = session.exec(
-        select(Subscriber).where(Subscriber.token == token)
-    ).first()
+    subscriber = subscriber_service.get_by_token(session, token)
 
     if not subscriber:
         return _render(request, "unsubscribe.html", subscriber=None, invalid=True, saved=False, unsubscribed=False)
@@ -114,17 +92,12 @@ async def save_preferences(
     platforms: List[str] = Form(default=[]),
     session: Session = Depends(get_session),
 ):
-    subscriber = session.exec(
-        select(Subscriber).where(Subscriber.token == token)
-    ).first()
+    subscriber = subscriber_service.get_by_token(session, token)
 
     if not subscriber:
         return RedirectResponse(url="/unsubscribe", status_code=303)
 
-    subscriber.language = language if language in ("de", "en") else "de"
-    subscriber.subscriber_platforms = ",".join(g for g in platforms if g in _ALL_GROUPS)
-    session.add(subscriber)
-    session.commit()
+    subscriber_service.update_preferences(session, subscriber, language, platforms)
 
     # Use the token stored in the DB (not the request value) and URL-encode it.
     return RedirectResponse(
@@ -139,12 +112,9 @@ async def do_unsubscribe(
     token: str = Form(...),
     session: Session = Depends(get_session),
 ):
-    subscriber = session.exec(
-        select(Subscriber).where(Subscriber.token == token)
-    ).first()
+    subscriber = subscriber_service.get_by_token(session, token)
 
     if subscriber:
-        session.delete(subscriber)
-        session.commit()
+        subscriber_service.delete(session, subscriber)
 
     return RedirectResponse(url="/unsubscribe?done=1", status_code=303)

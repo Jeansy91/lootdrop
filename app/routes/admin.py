@@ -16,6 +16,7 @@ from ..services.giveaway_service import (
     mark_as_sent,
     sync_giveaways,
 )
+from ..services import subscriber_service
 from ..services.platforms import SYSTEM_GROUPS
 from ..services.settings_service import (
     EMAIL_HOUR_KEY,
@@ -204,11 +205,8 @@ async def add_subscriber(
     platforms: List[str] = Form(default=[]),
     session: Session = Depends(get_session),
 ):
-    if not session.exec(select(Subscriber).where(Subscriber.email == email)).first():
-        lang = language if language in ("de", "en") else "de"
-        chosen_platforms = ",".join(g for g in platforms if g in SYSTEM_GROUPS)
-        session.add(Subscriber(email=email, language=lang, subscriber_platforms=chosen_platforms))
-        session.commit()
+    if not subscriber_service.get_by_email(session, email):
+        subscriber_service.create_subscriber(session, email, language, platforms)
     return RedirectResponse(url="/admin/subscribers", status_code=303)
 
 
@@ -217,10 +215,9 @@ async def delete_subscriber(
     sub_id: int,
     session: Session = Depends(get_session),
 ):
-    subscriber = session.get(Subscriber, sub_id)
+    subscriber = subscriber_service.get_by_id(session, sub_id)
     if subscriber:
-        session.delete(subscriber)
-        session.commit()
+        subscriber_service.delete(session, subscriber)
     return RedirectResponse(url="/admin/subscribers", status_code=303)
 
 

@@ -5,7 +5,7 @@ from fastapi.responses import HTMLResponse
 from sqlmodel import Session
 
 from ..database import get_session
-from ..i18n import get_lang
+from ..i18n import get_lang, is_supported_lang
 from ..services.card_meta import card_meta
 from ..services.giveaway_service import get_active_giveaways
 from ..services.platforms import STORE_GROUPS, SYSTEM_GROUPS
@@ -20,7 +20,7 @@ async def index(
     lang: str = None,
     session: Session = Depends(get_session),
 ):
-    current_lang = lang if lang in ("de", "en") else get_lang(request)
+    current_lang = lang if is_supported_lang(lang) else get_lang(request)
     giveaways = get_active_giveaways(session)
     response = render(
         request,
@@ -33,6 +33,6 @@ async def index(
         system_groups_json=json.dumps(SYSTEM_GROUPS),
         store_groups_json=json.dumps(STORE_GROUPS),
     )
-    if lang in ("de", "en"):
+    if is_supported_lang(lang):
         response.set_cookie("lang", lang, max_age=60 * 60 * 24 * 365, httponly=True)
     return response
