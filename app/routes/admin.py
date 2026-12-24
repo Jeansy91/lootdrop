@@ -188,7 +188,8 @@ async def add_subscriber(
     platforms: List[str] = Form(default=[]),
     session: Session = Depends(get_session),
 ):
-    if not subscriber_service.get_by_email(session, email):
+    email = email.strip()
+    if subscriber_service.is_valid_email(email) and not subscriber_service.get_by_email(session, email):
         subscriber_service.create_subscriber(session, email, language, platforms)
     return RedirectResponse(url="/admin/subscribers", status_code=303)
 
