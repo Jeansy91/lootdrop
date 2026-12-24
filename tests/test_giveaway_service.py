@@ -28,9 +28,8 @@ class CleanTitleTests(unittest.TestCase):
         self.assertEqual(clean_title("Foo (Remastered)"), "Foo (Remastered)")
         self.assertEqual(clean_title("Free Guy"), "Free Guy")
 
-    def test_pc_suffix_is_not_recognised_as_platform(self):
-        # Quirk: "pc" is not part of _PLATFORM_DETECT, so "(PC, Steam)" stays.
-        self.assertEqual(clean_title("Get Hades (PC, Steam)"), "Hades (PC, Steam)")
+    def test_pc_suffix_is_recognised_as_platform(self):
+        self.assertEqual(clean_title("Get Hades (PC, Steam)"), "Hades")
 
 
 class ExtractPlatformsTests(unittest.TestCase):

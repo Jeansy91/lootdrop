@@ -1,5 +1,6 @@
 import os
 import tempfile
+import threading
 import unittest
 from unittest import mock
 
@@ -58,13 +59,24 @@ class DigestTests(unittest.IsolatedAsyncioTestCase):
             seen.update(ids=[g.id for g in giveaways], subs=len(subscribers), base_url=base_url)
 
         with mock.patch.object(digest_service, "send_daily_emails", fake_send), Session(engine) as session:
-            digest_service.send_pending_digest(session, "http://base")
+            await digest_service.send_pending_digest(session, "http://base")
         self.assertEqual(seen, {"ids": [1], "subs": 2, "base_url": "http://base"})  # is_active is no filter
         self.assertEqual(_sent_flags(), {1: True, 2: True, 3: False})
 
+    async def test_service_sends_off_the_event_loop(self):
+        _seed()
+        threads = {}
+
+        def fake_send(giveaways, subscribers, base_url):
+            threads["send"] = threading.get_ident()
+
+        with mock.patch.object(digest_service, "send_daily_emails", fake_send), Session(engine) as session:
+            await digest_service.send_pending_digest(session, "http://base")
+        self.assertNotEqual(threads["send"], threading.get_ident())
+
     async def test_service_does_nothing_without_unsent_giveaways(self):
         with mock.patch.object(digest_service, "send_daily_emails") as send, Session(engine) as session:
-            result = digest_service.send_pending_digest(session, "http://base")
+            result = await digest_service.send_pending_digest(session, "http://base")
         send.assert_not_called()
         self.assertEqual(result.giveaways, [])
         self.assertEqual(result.subscribers, [])

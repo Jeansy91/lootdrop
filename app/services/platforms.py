@@ -94,8 +94,8 @@ _PLATFORM_MAP: dict[str, str] = {
 }
 
 _PLATFORM_DETECT = re.compile(
-    r"^(steam|epic games? store|epic games?|epic|gog(?:\.com)?|"
-    r"ubisoft(?: connect)?|drm.?free|itch\.?io|indiegala|"
+    r"^(pc|steam|epic games? store|epic games?|epic|gog(?:\.com)?|"
+    r"ubisoft(?: connect)?|drm.?free|itch(?:\.?io)?|indiegala|"
     r"ps5|playstation ?5|ps4|playstation ?4|playstation|"
     r"xbox series x[/s]*|xbox one|xbox|"
     r"nintendo switch|switch|"
@@ -139,10 +139,10 @@ def filter_for_subscriber(
 ) -> List[Giveaway]:
     """Return only giveaways matching the subscriber's platform preferences.
     Empty subscriber_platforms means all platforms."""
-    if not subscriber.subscriber_platforms:
+    selected_groups = [g.strip() for g in subscriber.subscriber_platforms.split(",") if g.strip()]
+    if not selected_groups:
         return giveaways
 
-    selected_groups = [g.strip() for g in subscriber.subscriber_platforms.split(",") if g.strip()]
     allowed: set[str] = set()
     for group in selected_groups:
         allowed.update(SYSTEM_GROUPS.get(group, []))

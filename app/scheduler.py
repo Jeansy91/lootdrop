@@ -24,7 +24,7 @@ async def sync_job() -> None:
 async def email_job() -> None:
     log.info("Scheduler: starting email job")
     with Session(engine) as session:
-        unsent, subscribers = send_pending_digest(session, env_settings.base_url)
+        unsent, subscribers = await send_pending_digest(session, env_settings.base_url)
         if not unsent:
             log.info("Scheduler: no new giveaways, skipping email")
             return

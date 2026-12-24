@@ -109,10 +109,16 @@ class AdminSubscriberRouteTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(subs), 1)
         self.assertEqual((subs[0].language, subs[0].subscriber_platforms), ("en", "PC"))
 
-    async def test_add_does_not_validate_email(self):
-        # Known quirk: unlike the public form, the admin path stores any string.
-        await self.client.post("/admin/subscribers/add", data={"email": "not-an-email"})
-        self.assertEqual([s.email for s in self._subs()], ["not-an-email"])
+    async def test_add_rejects_invalid_email_silently(self):
+        for bad in ("not-an-email", "a b@c.test", "a@b", "   "):
+            response = await self.client.post("/admin/subscribers/add", data={"email": bad})
+            self.assertEqual(response.status_code, 303)
+            self.assertEqual(response.headers["location"], "/admin/subscribers")
+        self.assertEqual(self._subs(), [])
+
+    async def test_add_strips_whitespace(self):
+        await self.client.post("/admin/subscribers/add", data={"email": "  a@b.test \n"})
+        self.assertEqual([s.email for s in self._subs()], ["a@b.test"])
 
     async def test_delete(self):
         await self.client.post("/admin/subscribers/add", data={"email": "a@b.test"})

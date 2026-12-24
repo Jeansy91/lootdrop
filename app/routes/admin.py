@@ -1,3 +1,4 @@
+import secrets
 from typing import List
 
 from fastapi import APIRouter, Depends, Form, Request
@@ -61,7 +62,14 @@ async def login(
     username: str = Form(...),
     password: str = Form(...),
 ):
-    if username == settings.admin_username and password == settings.admin_password:
+    # Evaluate both comparisons (no short-circuit) in constant time.
+    username_ok = secrets.compare_digest(
+        username.encode("utf-8"), settings.admin_username.encode("utf-8")
+    )
+    password_ok = secrets.compare_digest(
+        password.encode("utf-8"), settings.admin_password.encode("utf-8")
+    )
+    if username_ok & password_ok:
         request.session["admin"] = True
         return RedirectResponse(url="/admin/dashboard", status_code=303)
     lang = get_lang(request)
@@ -122,7 +130,7 @@ async def refresh_giveaways(request: Request, session: Session = Depends(get_ses
 
 @protected.post("/send-email")
 async def send_email_now(request: Request, session: Session = Depends(get_session)):
-    send_pending_digest(session, str(request.base_url).rstrip("/"))
+    await send_pending_digest(session, str(request.base_url).rstrip("/"))
     lang = get_lang(request)
     request.session["message"] = t(lang, "admin_trigger_success")
     return RedirectResponse(url="/admin/dashboard", status_code=303)
@@ -188,7 +196,8 @@ async def add_subscriber(
     platforms: List[str] = Form(default=[]),
     session: Session = Depends(get_session),
 ):
-    if not subscriber_service.get_by_email(session, email):
+    email = email.strip()
+    if subscriber_service.is_valid_email(email) and not subscriber_service.get_by_email(session, email):
         subscriber_service.create_subscriber(session, email, language, platforms)
     return RedirectResponse(url="/admin/subscribers", status_code=303)
 

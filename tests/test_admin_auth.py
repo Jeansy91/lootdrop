@@ -63,6 +63,23 @@ class AdminAuthTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(logout.status_code, 307)
         self.assertEqual(logout.headers["location"], "/admin/login")
 
+    async def test_login_checks_credentials(self):
+        from app.config import settings
+
+        good = {"username": settings.admin_username, "password": settings.admin_password}
+        ok = await self.client.post("/admin/login", data=good)
+        self.assertEqual(ok.status_code, 303)
+        self.assertEqual(ok.headers["location"], "/admin/dashboard")
+        for bad in (
+            {**good, "password": "wrong"},
+            {**good, "username": "wrong"},
+            {**good, "password": "pässword"},  # non-ASCII must not raise
+            {**good, "username": "ü" + good["username"]},
+        ):
+            with self.subTest(bad=bad):
+                response = await self.client.post("/admin/login", data=bad)
+                self.assertEqual(response.status_code, 200)
+
     async def test_every_admin_route_is_protected_except_public_ones(self):
         """Guards new endpoints: discovers routes from the OpenAPI schema."""
         public = {"/admin/", "/admin/login", "/admin/logout"}
