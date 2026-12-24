@@ -17,7 +17,7 @@ from ..services.giveaway_service import (
     mark_as_sent,
     sync_giveaways,
 )
-from ..services.platforms import PLATFORM_GROUPS
+from ..services.platforms import SYSTEM_GROUPS
 from ..services.settings_service import (
     EMAIL_HOUR_KEY,
     EMAIL_MINUTE_KEY,
@@ -213,7 +213,7 @@ async def subscribers_list(request: Request, session: Session = Depends(get_sess
         request=request,
         name="admin/subscribers.html",
         context=_ctx(request, subscribers=subscribers, message=message,
-                     platform_groups=list(PLATFORM_GROUPS.keys())),
+                     platform_groups=list(SYSTEM_GROUPS.keys())),
     )
 
 
@@ -226,7 +226,7 @@ async def add_subscriber(
 ):
     if not session.exec(select(Subscriber).where(Subscriber.email == email)).first():
         lang = language if language in ("de", "en") else "de"
-        chosen_platforms = ",".join(g for g in platforms if g in PLATFORM_GROUPS)
+        chosen_platforms = ",".join(g for g in platforms if g in SYSTEM_GROUPS)
         session.add(Subscriber(email=email, language=lang, subscriber_platforms=chosen_platforms))
         session.commit()
     return RedirectResponse(url="/admin/subscribers", status_code=303)

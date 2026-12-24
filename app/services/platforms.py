@@ -35,9 +35,6 @@ STORE_GROUPS: dict[str, list[str]] = {
     "Stove":            ["Stove"],
 }
 
-# Für E-Mail-Subscriber-Filterung (Systemgruppen)
-PLATFORM_GROUPS = SYSTEM_GROUPS
-
 # Reihenfolge der Badges: System-/Geräteplattformen zuerst, dann Stores
 _PLATFORM_ORDER: list[str] = [
     # System / Gerät
@@ -148,7 +145,7 @@ def filter_for_subscriber(
     selected_groups = [g.strip() for g in subscriber.subscriber_platforms.split(",") if g.strip()]
     allowed: set[str] = set()
     for group in selected_groups:
-        allowed.update(PLATFORM_GROUPS.get(group, []))
+        allowed.update(SYSTEM_GROUPS.get(group, []))
 
     return [
         g for g in giveaways

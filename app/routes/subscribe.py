@@ -9,7 +9,7 @@ from sqlmodel import Session, select
 from ..database import get_session
 from ..i18n import get_lang, t
 from ..models import Subscriber
-from ..services.platforms import PLATFORM_GROUPS, SYSTEM_GROUPS
+from ..services.platforms import SYSTEM_GROUPS
 
 router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
