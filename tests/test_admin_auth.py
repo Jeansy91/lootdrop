@@ -63,6 +63,21 @@ class AdminAuthTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(logout.status_code, 307)
         self.assertEqual(logout.headers["location"], "/admin/login")
 
+    async def test_every_admin_route_is_protected_except_public_ones(self):
+        """Guards new endpoints: discovers routes from the OpenAPI schema."""
+        public = {"/admin/", "/admin/login", "/admin/logout"}
+        checked = 0
+        for path, methods in app.openapi()["paths"].items():
+            if not path.startswith("/admin") or path in public:
+                continue
+            for method in methods:
+                checked += 1
+                url = path.replace("{giveaway_id}", "1").replace("{sub_id}", "1")
+                with self.subTest(method=method, path=path):
+                    response = await self.client.request(method.upper(), url)
+                    self._assert_login_redirect(response)
+        self.assertEqual(checked, len(PROTECTED_GET) + len(PROTECTED_POST))
+
 
 if __name__ == "__main__":
     unittest.main()
