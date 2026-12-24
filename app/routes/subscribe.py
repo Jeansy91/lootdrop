@@ -15,6 +15,7 @@ router = APIRouter()
 templates = Jinja2Templates(directory="app/templates")
 
 _MAX_EMAIL_LEN = 254
+_ALL_GROUPS = sorted(SYSTEM_GROUPS.keys(), key=str.casefold)
 
 
 def _is_valid_email(value: str) -> bool:
@@ -26,7 +27,6 @@ def _is_valid_email(value: str) -> bool:
         return False
     host, dot, tld = domain.rpartition(".")
     return bool(dot and host and tld)
-_ALL_GROUPS = sorted(SYSTEM_GROUPS.keys(), key=str.casefold)
 
 
 def _ctx(request: Request, **kwargs):

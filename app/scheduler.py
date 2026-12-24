@@ -29,9 +29,7 @@ async def email_job() -> None:
         if not unsent:
             log.info("Scheduler: no new giveaways, skipping email")
             return
-        subscribers = session.exec(
-            select(Subscriber).where(Subscriber.is_active == True)
-        ).all()
+        subscribers = session.exec(select(Subscriber)).all()
         send_daily_emails(unsent, list(subscribers), env_settings.base_url)
         mark_as_sent(session, unsent)
         log.info(

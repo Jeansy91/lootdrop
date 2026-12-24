@@ -113,8 +113,6 @@ def send_daily_emails(
 
     sent = 0
     for subscriber in subscribers:
-        if not subscriber.is_active:
-            continue
         filtered = _filter_for_subscriber(giveaways, subscriber)
         if not filtered:
             continue
