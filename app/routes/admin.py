@@ -2,7 +2,6 @@ from typing import List
 
 from fastapi import APIRouter, Depends, Form, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
-from fastapi.templating import Jinja2Templates
 from sqlmodel import Session, select
 
 from ..config import settings
@@ -26,9 +25,9 @@ from ..services.settings_service import (
     get_sync_interval,
     set_setting,
 )
+from ..templating import render
 
 router = APIRouter(prefix="/admin")
-templates = Jinja2Templates(directory="app/templates")
 
 
 class AdminLoginRequired(Exception):
@@ -51,11 +50,6 @@ def require_admin(request: Request) -> None:
 protected = APIRouter(dependencies=[Depends(require_admin)])
 
 
-def _ctx(request: Request, **kwargs):
-    lang = get_lang(request)
-    return {"request": request, "lang": lang, "t": lambda key: t(lang, key), **kwargs}
-
-
 # ── Auth ──────────────────────────────────────────────────────────────────────
 
 @router.get("/", response_class=HTMLResponse)
@@ -65,11 +59,7 @@ async def admin_root():
 
 @router.get("/login", response_class=HTMLResponse)
 async def login_form(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="admin/login.html",
-        context=_ctx(request, error=None),
-    )
+    return render(request, "admin/login.html", error=None)
 
 
 @router.post("/login")
@@ -82,11 +72,7 @@ async def login(
         request.session["admin"] = True
         return RedirectResponse(url="/admin/dashboard", status_code=303)
     lang = get_lang(request)
-    return templates.TemplateResponse(
-        request=request,
-        name="admin/login.html",
-        context=_ctx(request, error=t(lang, "admin_wrong_credentials")),
-    )
+    return render(request, "admin/login.html", error=t(lang, "admin_wrong_credentials"))
 
 
 @router.get("/logout")
@@ -101,18 +87,15 @@ async def logout(request: Request):
 async def dashboard(request: Request, session: Session = Depends(get_session)):
     message = request.session.pop("message", None)
     hour, minute = get_email_time(session)
-    return templates.TemplateResponse(
-        request=request,
-        name="admin/dashboard.html",
-        context=_ctx(
-            request,
-            giveaway_count=len(get_active_giveaways(session)),
-            subscriber_count=len(session.exec(select(Subscriber)).all()),
-            sync_interval=get_sync_interval(session),
-            email_hour=hour,
-            email_minute=minute,
-            message=message,
-        ),
+    return render(
+        request,
+        "admin/dashboard.html",
+        giveaway_count=len(get_active_giveaways(session)),
+        subscriber_count=len(session.exec(select(Subscriber)).all()),
+        sync_interval=get_sync_interval(session),
+        email_hour=hour,
+        email_minute=minute,
+        message=message,
     )
 
 
@@ -169,11 +152,7 @@ async def giveaways_list(request: Request, session: Session = Depends(get_sessio
     giveaways = list(
         session.exec(select(Giveaway).order_by(Giveaway.id.desc())).all()
     )
-    return templates.TemplateResponse(
-        request=request,
-        name="admin/giveaways.html",
-        context=_ctx(request, giveaways=giveaways, message=message),
-    )
+    return render(request, "admin/giveaways.html", giveaways=giveaways, message=message)
 
 
 @protected.post("/giveaways/{giveaway_id}/delete")
@@ -209,11 +188,12 @@ async def subscribers_list(request: Request, session: Session = Depends(get_sess
     subscribers = list(
         session.exec(select(Subscriber).order_by(Subscriber.created_at.desc())).all()
     )
-    return templates.TemplateResponse(
-        request=request,
-        name="admin/subscribers.html",
-        context=_ctx(request, subscribers=subscribers, message=message,
-                     platform_groups=list(SYSTEM_GROUPS.keys())),
+    return render(
+        request,
+        "admin/subscribers.html",
+        subscribers=subscribers,
+        message=message,
+        platform_groups=list(SYSTEM_GROUPS.keys()),
     )
 
 
